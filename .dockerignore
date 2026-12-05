@@ -1,0 +1,10 @@
+**
+!Dockerfile
+!requirements.txt
+!*.py
+!fixtures/
+!fixtures/**
+!outputs/
+!outputs/**
+**/.env*
+**/__pycache__/

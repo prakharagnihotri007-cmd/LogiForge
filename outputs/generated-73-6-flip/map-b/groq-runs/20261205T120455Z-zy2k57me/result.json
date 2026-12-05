@@ -1,0 +1,40 @@
+{
+  "purpose": "single-image development trial",
+  "condition": "image",
+  "started_utc": "2026-12-05T12:04:55.144790+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "6562defce6645202fbf3a823b3fb1440980398c8b3a6b017a02c4ddd41239843",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "received",
+  "returned_model": "qwen/qwen3.8-27b",
+  "response_id": "chatcmpl-04cf0b1a-1ea2-4669-becf-aff812152788",
+  "usage": {
+    "queue_time": 0.137005565,
+    "prompt_tokens": 1910,
+    "prompt_time": 0.135810329,
+    "completion_tokens": 27,
+    "completion_time": 0.05157614,
+    "total_tokens": 1937,
+    "total_time": 0.187386469
+  },
+  "finish_reason": "stop",
+  "reply_sha256": "e0e3f62561dd24436b8418d152b0c403c68fadce7d90ebe6f3d157e5fe1258b6",
+  "score": {
+    "reply_status": "valid",
+    "prediction": {
+      "verdict": "NO",
+      "total_min": 23
+    },
+    "verdict_correct": true,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "finished_utc": "2026-12-05T12:04:55.752420+00:00"
+}

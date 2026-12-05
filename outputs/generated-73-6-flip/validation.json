@@ -1,0 +1,44 @@
+{
+  "lot": "L404",
+  "twin_check": "identical outside closure windows",
+  "maps": [
+    {
+      "file": "map-a.png",
+      "closed_aisle": "T1-T2",
+      "verdict": "YES",
+      "total_min": 16,
+      "route": [
+        "B0",
+        "B1",
+        "B2"
+      ],
+      "sha256": "2db98c781ee25e706de01ec690436f3fdcb9d6b4af44f561c3e0945466610d86",
+      "centroid_px": [
+        586.0,
+        186.0
+      ],
+      "centroid_error_px": 0.5,
+      "nearest_open_aisle_px": 149.0
+    },
+    {
+      "file": "map-b.png",
+      "closed_aisle": "B0-B1",
+      "verdict": "NO",
+      "total_min": 29,
+      "route": [
+        "B0",
+        "T0",
+        "T1",
+        "B1",
+        "B2"
+      ],
+      "sha256": "6562defce6645202fbf3a823b3fb1440980398c8b3a6b017a02c4ddd41239843",
+      "centroid_px": [
+        276.0,
+        377.0
+      ],
+      "centroid_error_px": 0.0,
+      "nearest_open_aisle_px": 161.0
+    }
+  ]
+}

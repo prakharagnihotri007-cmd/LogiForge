@@ -1,0 +1,4 @@
+{
+  "verdict": "YES",
+  "total_min": 21
+}

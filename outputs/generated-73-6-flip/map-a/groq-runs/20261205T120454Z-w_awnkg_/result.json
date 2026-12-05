@@ -1,0 +1,40 @@
+{
+  "purpose": "single-image development trial",
+  "condition": "image",
+  "started_utc": "2026-12-05T12:04:54.064678+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "2db98c781ee25e706de01ec690436f3fdcb9d6b4af44f561c3e0945466610d86",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "received",
+  "returned_model": "qwen/qwen3.8-27b",
+  "response_id": "chatcmpl-62c1df84-5bc1-4f92-b488-b7b3f8ec6c0e",
+  "usage": {
+    "queue_time": 0.137886036,
+    "prompt_tokens": 1910,
+    "prompt_time": 0.138592229,
+    "completion_tokens": 27,
+    "completion_time": 0.051918126,
+    "total_tokens": 1937,
+    "total_time": 0.190510355
+  },
+  "finish_reason": "stop",
+  "reply_sha256": "2fd4e3e078233a1ee1e963931d602cf1062bd7b7cfd9028760a3fa7d40c5144c",
+  "score": {
+    "reply_status": "valid",
+    "prediction": {
+      "verdict": "YES",
+      "total_min": 21
+    },
+    "verdict_correct": true,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "finished_utc": "2026-12-05T12:04:55.070611+00:00"
+}

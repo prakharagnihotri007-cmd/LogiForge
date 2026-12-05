@@ -1,5 +1,21 @@
 # LogiForge
 
+LogiForge generates paired warehouse maps and checks whether a vision model can find the fastest legal route before a pallet's deadline.
+
+## Judge quick start
+
+Watch the [captioned walkthrough](submission/walkthrough.mp4) or read the [one-page technical note](submission/technical-note.pdf). The walkthrough follows development seed 73 through generation, image validation, two saved Groq responses and exact scoring. It ends with a separate held-out case and the pilot report.
+
+From the repository root, build once, then replay the pilot offline:
+
+```sh
+docker build -t logiforge-judge .
+docker run --rm --network none logiforge-judge
+docker run --rm --network none logiforge-judge python -m unittest -q
+```
+
+The build downloads Python and pinned dependencies. Replay and tests use the packaged examples with networking disabled. For the recorded development example, run `docker run --rm --network none logiforge-judge python groq_pair.py --generated outputs/generated-73-6-flip --offline`. The two verified totals are 16 and 29 minutes. The saved model replies gave 21 and 23 minutes. All original replies, reference routes and maps are in the [seed 73 evidence folder](outputs/generated-73-6-flip).
+
 ## Held-out pilot
 
 | Groq condition | Valid responses | Correct verdict | Correct verdict and minutes | Fully correct pairs | False YES on late trips |

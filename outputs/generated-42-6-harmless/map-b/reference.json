@@ -1,0 +1,16 @@
+{
+  "purpose": "single-image development trial",
+  "image_sha256": "08fb755f91a2e1facecb261177165bc52b423a34334629b166a4dcc586855c70",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "reference": {
+    "verdict": "YES",
+    "total_min": 14
+  },
+  "route": [
+    "B0",
+    "T0",
+    "T1",
+    "B1",
+    "B2"
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "purpose": "Groq prototype development trial",
+  "started_utc": "2026-12-05T11:54:55.706029+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "08fb755f91a2e1facecb261177165bc52b423a34334629b166a4dcc586855c70",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "received",
+  "returned_model": "qwen/qwen3.8-27b",
+  "response_id": "chatcmpl-30154d1e-5a88-45a0-8653-0464204da242",
+  "usage": {
+    "queue_time": 0.180470851,
+    "prompt_tokens": 1910,
+    "prompt_time": 0.139960935,
+    "completion_tokens": 27,
+    "completion_time": 0.051458076,
+    "total_tokens": 1937,
+    "total_time": 0.191419011
+  },
+  "finish_reason": "stop",
+  "reply_sha256": "7e44edbc4e231b97a03924d202cf946df48e47fe65f206119e6e9f973be05123",
+  "score": {
+    "reply_status": "valid",
+    "prediction": {
+      "verdict": "YES",
+      "total_min": 17
+    },
+    "verdict_correct": true,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "finished_utc": "2026-12-05T11:54:56.555053+00:00"
+}

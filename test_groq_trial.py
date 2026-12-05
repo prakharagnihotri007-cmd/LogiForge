@@ -6,7 +6,7 @@ from pathlib import Path
 from unittest.mock import Mock
 from urllib.error import HTTPError
 
-from groq_trial import MODEL, run
+from groq_trial import MODEL, run, run_prepared
 from groq_pair import complete_pair
 from trial_l7 import PROMPT
 
@@ -16,7 +16,8 @@ class GroqTrialTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             original = Path(tmp) / "original"
             sent = []
-            def submit(target, key, *, image_name, allowance_min):
+            def submit(target, key):
+                image_name = {"twin-a": "map-a.png", "twin-b": "map-b.png"}[target.name]
                 sent.append(image_name)
                 if len(sent) == 2:
                     raise TimeoutError("simulated interruption")
@@ -24,8 +25,7 @@ class GroqTrialTests(unittest.TestCase):
                 text = json.dumps({"verdict": "YES", "total_min": minutes})
                 raw = json.dumps({"id": image_name, "model": MODEL,
                                   "choices": [{"message": {"content": text}}]}).encode()
-                return run(target, key, Mock(return_value=raw), image_name=image_name,
-                           allowance_min=allowance_min)
+                return run_prepared(target, key, Mock(return_value=raw))
 
             opts = {"same_verdict": True, "submit": submit, "get_key": lambda: "test"}
             with self.assertRaises(TimeoutError):
@@ -53,8 +53,8 @@ class GroqTrialTests(unittest.TestCase):
             run(trial, "test", Mock(return_value=fake_reply(22, "NO")))
             self.assertEqual(complete_pair(trial, offline=True)["status"], "awaiting 15-minute twin")
             send = Mock(return_value=fake_reply(15, "YES"))
-            def submit(target, key, *, image_name):
-                return run(target, key, send, image_name=image_name)
+            def submit(target, key):
+                return run_prepared(target, key, send)
             report = complete_pair(trial, submit=submit, get_key=lambda: "test")
             send.assert_called_once()
             self.assertEqual(report["verdicts"], {"correct": 2, "total": 2})

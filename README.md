@@ -1,5 +1,20 @@
 # LogiForge
 
+Generate and evaluate a new warehouse development pair from the project folder:
+
+```powershell
+python generate.py --seed 42 --tier 6 --case harmless
+python groq_pair.py --generated outputs/generated-42-6-harmless --offline
+```
+
+The second command replays the two real Groq replies included for seed 42. Omit `--offline` for a new pair to collect any missing responses. The credentials stay in the project's ignored `.env` file. Run `python -m pip install -r requirements.txt` first in a fresh Python environment.
+
+### What the generator varies
+
+Choose a five-junction perimeter or a six- or eight-junction layout with cross aisles. The seed controls junction spacing, bay assignment, travel weights, handling times and closure selection. In each twin, only the X moves. A `flip` changes the deadline verdict; a `same-verdict` detour changes the fastest time while holding the verdict fixed; a `harmless` closure preserves an optimal route, its time and its verdict. All three go through the independent route checker and PNG checks before export.
+
+Each output directory contains the scene and seed, validation log, and one public image and prompt per map. A Groq run adds raw replies and a pair score. Regenerating the same inputs verifies the saved files and preserves model evidence. These are development cases; different seeds within a tier share a topology.
+
 ## Step 1: verify the L7 warehouse decision
 
 A pallet spends 5 minutes unloading and 4 minutes in inspection. It must reach cold storage within 20 minutes of the start of unloading. Each twin uses the same five junctions and five undirected aisles. Only the closed aisle changes.

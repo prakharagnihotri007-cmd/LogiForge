@@ -26,6 +26,24 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
+def matches_saved_file(source, saved):
+    if not saved.is_file():
+        return False
+    if source.suffix == ".json":
+        return json.loads(source.read_bytes()) == json.loads(saved.read_bytes())
+    return source.read_bytes() == saved.read_bytes()
+
+
+def private_reference(row, prompt):
+    return {
+        "purpose": "single-image development trial",
+        "image_sha256": row["sha256"],
+        "prompt_sha256": digest(prompt),
+        "reference": {"verdict": row["verdict"], "total_min": row["total_min"]},
+        "route": row["route"],
+    }
+
+
 def prepare(target, image_name="map-b.png", *, allowance_min=None):
     if image_name not in {"map-a.png", "map-b.png"}:
         raise ValueError("Select map-a.png or map-b.png.")
@@ -48,19 +66,13 @@ def prepare(target, image_name="map-b.png", *, allowance_min=None):
         (public / "map.png").write_bytes(image)
         prompt = PROMPT.encode("utf-8")
         (public / "prompt.txt").write_bytes(prompt)
-        private = {
-            "purpose": "single-image development trial",
-            "image_sha256": row["sha256"],
-            "prompt_sha256": digest(prompt),
-            "reference": {"verdict": row["verdict"], "total_min": row["total_min"]},
-            "route": row["route"],
-        }
+        private = private_reference(row, prompt)
         (bundle / "reference.json").write_text(json.dumps(private, indent=2)+"\n", encoding="utf-8")
         if target.exists():
             # A rerun may coexist with separately saved trial evidence. Never overwrite it.
             for path in (public / "map.png", public / "prompt.txt", bundle / "reference.json"):
                 existing = target / path.relative_to(bundle)
-                if not existing.is_file() or existing.read_bytes() != path.read_bytes():
+                if not matches_saved_file(path, existing):
                     raise ValueError("Existing trial differs from this build. Use a fresh --dir.")
             if {f.name for f in (target / "public").iterdir()} != {"map.png", "prompt.txt"}:
                 raise ValueError("Unexpected files in public trial folder. Use a fresh --dir.")

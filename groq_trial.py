@@ -36,6 +36,10 @@ def call_groq(payload, key):
 
 def run(trial, key, send=call_groq, *, image_name="map-b.png", allowance_min=None):
     prepare(trial, image_name, allowance_min=allowance_min)
+    return run_prepared(trial, key, send)
+
+
+def run_prepared(trial, key, send=call_groq):
     ref = json.loads((trial / "reference.json").read_text(encoding="utf-8"))
     image = (trial / "public" / "map.png").read_bytes()
     prompt = (trial / "public" / "prompt.txt").read_bytes()

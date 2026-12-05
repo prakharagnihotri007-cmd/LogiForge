@@ -1,0 +1,127 @@
+{
+  "generator_version": 1,
+  "seed": 42,
+  "tier": 6,
+  "case": "harmless",
+  "split": "development",
+  "scene": {
+    "lot": "L854",
+    "start": "B0",
+    "goal": "B2",
+    "unload_min": 2,
+    "inspect_min": 6,
+    "allowance_min": 17,
+    "nodes": [
+      "B0",
+      "T0",
+      "B1",
+      "T1",
+      "B2",
+      "T2"
+    ],
+    "aisles": [
+      {
+        "id": "B0-T0",
+        "ends": [
+          "B0",
+          "T0"
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "B0-B1",
+        "ends": [
+          "B0",
+          "B1"
+        ],
+        "minutes": 7
+      },
+      {
+        "id": "B1-T1",
+        "ends": [
+          "B1",
+          "T1"
+        ],
+        "minutes": 1
+      },
+      {
+        "id": "T0-T1",
+        "ends": [
+          "T0",
+          "T1"
+        ],
+        "minutes": 1
+      },
+      {
+        "id": "B1-B2",
+        "ends": [
+          "B1",
+          "B2"
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "B2-T2",
+        "ends": [
+          "B2",
+          "T2"
+        ],
+        "minutes": 4
+      },
+      {
+        "id": "T1-T2",
+        "ends": [
+          "T1",
+          "T2"
+        ],
+        "minutes": 4
+      }
+    ],
+    "floor_plan": {
+      "nodes": {
+        "B0": [
+          105,
+          377
+        ],
+        "T0": [
+          105,
+          178
+        ],
+        "B1": [
+          414,
+          377
+        ],
+        "T1": [
+          414,
+          178
+        ],
+        "B2": [
+          730,
+          377
+        ],
+        "T2": [
+          730,
+          178
+        ]
+      },
+      "racks": [
+        [
+          153,
+          225,
+          366,
+          330
+        ],
+        [
+          462,
+          225,
+          682,
+          330
+        ]
+      ]
+    },
+    "closures": [
+      "T1-T2",
+      "B2-T2"
+    ]
+  }
+}

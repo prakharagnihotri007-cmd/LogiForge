@@ -1,0 +1,45 @@
+{
+  "request_sha256": "866215a129634804653ecbdcbf61a18ab1c1cdae47da1cba9555081232395539",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-09b497a7-be7a-4eef-b0d0-8a791e982b7f",
+    "object": "chat.completion",
+    "created": 1796497788,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"route\": [\n    \"B3\",\n    \"T3\",\n    \"T2\",\n    \"T1\",\n    \"T0\",\n    \"B0\"\n  ],\n  \"closed\": [\n    \"B2\",\n    \"B3\"\n  ],\n  \"travel_min\": 66,\n  \"total_min\": 72,\n  \"over_min\": 3,\n  \"verdict\": \"over\",\n  \"calculation\": \"Travel: 21 (B3-T3) + 6 (T3-T2) + 24 (T2-T1) + 15 (T1-T0) + 24 (T0-B0) = 90. Wait, let me recalculate. B3-T3 is 21, T3-T2 is 6, T2-T1 is 24, T1-T0 is 15, T0-B0 is 24. Total travel = 21+6+24+15+24 = 90. Total = 90 + 3 + 3 = 96. Over = 96 - 69 = 27.\"\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.048161201,
+      "prompt_tokens": 398,
+      "prompt_time": 0.028068706,
+      "completion_tokens": 278,
+      "completion_time": 0.528889177,
+      "total_tokens": 676,
+      "total_time": 0.556957883
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_21e59ac2de",
+    "x_groq": {
+      "id": "req_01m93ssk21eeqrrwg6krrmx0s4",
+      "seed": 396400798
+    },
+    "service_tier": "on_demand"
+  },
+  "request_pixel_sha256": "866215a129634804653ecbdcbf61a18ab1c1cdae47da1cba9555081232395539"
+}

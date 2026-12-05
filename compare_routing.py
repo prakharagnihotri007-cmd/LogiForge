@@ -4,6 +4,9 @@ import argparse
 import base64
 import json
 import random
+from io import BytesIO
+from copy import deepcopy
+from PIL import Image
 import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
@@ -12,6 +15,7 @@ from urllib.error import HTTPError
 import networkx as nx
 
 import assisted
+from render_l7 import pixel_digest
 from evaluate import DESIGN, summarize, topology
 from generate import TIERS, generate_pair, generate_scene
 from groq_trial import SETTINGS, call_groq, local_key
@@ -36,6 +40,17 @@ def save(path, data):
 
 def as_bytes(value):
     return (json.dumps(value, indent=2) + "\n").encode()
+
+
+def pixel_request_digest(request):
+    normalized = deepcopy(request)
+    for message in normalized["messages"]:
+        for part in message["content"]:
+            if part["type"] == "image_url":
+                raw = base64.b64decode(part["image_url"]["url"].split(",", 1)[1], validate=True)
+                with Image.open(BytesIO(raw)) as image:
+                    part["image_url"]["url"] = "rgb-sha256:" + pixel_digest(image)
+    return digest(as_bytes(normalized))
 
 
 def freeze(root):
@@ -99,7 +114,7 @@ def collect(path, request, key):
         try:
             raw = call_groq(request, key)
         except HTTPError as exc:
-            delay = exc.headers.get("Retry-After", "5")
+            delay = (exc.headers or {}).get("Retry-After", "5")
             if (
                 exc.code != 429
                 or attempt == 2
@@ -112,7 +127,8 @@ def collect(path, request, key):
             save(
                 path,
                 as_bytes(
-                    {"request_sha256": digest(as_bytes(request)), "response": json.loads(raw)}
+                    {"request_sha256": digest(as_bytes(request)), "request_pixel_sha256": pixel_request_digest(request),
+                     "response": json.loads(raw)}
                 ),
             )
             return
@@ -120,7 +136,8 @@ def collect(path, request, key):
 
 def read_answer(path, request, geometry):
     record = json.loads(path.read_bytes())
-    if record["request_sha256"] != digest(as_bytes(request)):
+    if (record["request_sha256"] != digest(as_bytes(request))
+            and record.get("request_pixel_sha256") != pixel_request_digest(request)):
         raise ValueError(f"Request differs from saved evidence in {path}.")
     response = record["response"]
     if response["model"] != SETTINGS["model"]:
@@ -139,6 +156,7 @@ def compare(root, live=False):
     items = {item["id"]: item for item in manifest["items"]}
     readings = {arm: {} for arm in ARMS}
     key = None
+    failure = None
     for item, arm in manifest["schedule"]:
         folder = root / item
         image = (folder / "public/map.png").read_bytes()
@@ -146,9 +164,12 @@ def compare(root, live=False):
             raise ValueError("Map bytes changed.")
         request, geometry = request_for(arm, image)
         path = folder / (arm + ".json")
-        if live and not path.exists():
+        if live and failure is None and not path.exists():
             key = key or local_key()
-            collect(path, request, key)
+            try:
+                collect(path, request, key)
+            except (OSError, ValueError) as exc:
+                failure = f"{arm} on {item}: {exc}"
         reference = {k: items[item][k] for k in ("verdict", "total_min")}
         readings[arm][item] = (
             score(read_answer(path, request, geometry), reference) if path.exists() else None
@@ -158,7 +179,13 @@ def compare(root, live=False):
         "readings": readings,
         "manifest_sha256": digest((root / "manifest.json").read_bytes()),
     }
+    yes = sum(item["verdict"] == "YES" for item in items.values())
+    no = len(items) - yes
+    report["verdict_baselines"] = {"always_yes": yes, "always_no": no,
+                                   "majority": max(yes, no), "scheduled": len(items)}
     save(root / "report.json", as_bytes(report))
+    if failure:
+        raise ValueError(f"Saved partial comparison. Resume the same run after resolving {failure}")
     return report
 
 
@@ -167,7 +194,10 @@ if __name__ == "__main__":
     parser.add_argument("action", choices=("freeze", "run", "replay"))
     parser.add_argument("--out", type=Path, default=ROOT)
     args = parser.parse_args()
-    if args.action == "freeze":
-        print(f"Frozen {len(freeze(args.out)['items'])} maps.")
-    else:
-        print(json.dumps(compare(args.out, args.action == "run")["metrics"], indent=2))
+    try:
+        if args.action == "freeze":
+            print(f"Frozen {len(freeze(args.out)['items'])} maps.")
+        else:
+            print(json.dumps(compare(args.out, args.action == "run")["metrics"], indent=2))
+    except (OSError, ValueError) as exc:
+        parser.exit(1, f"Comparison error: {exc}\n")

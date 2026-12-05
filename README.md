@@ -4,6 +4,26 @@ LogiForge generates paired warehouse maps and checks whether a vision model can 
 
 ## Judge quick start
 
+Open [the warehouse explorer](frontend/index.html) from a local checkout. It works offline by opening the HTML file directly. Choose an experiment and a twin to see the public PNG, verified route, timing breakdown and saved responses. Results includes the always-YES, always-NO and majority baselines. Resources opens the [implemented project concept](submission/project-concept.pdf), note, slides and walkthrough.
+
+### Balanced visual study
+
+The [frozen study](outputs/visual-study-v2/manifest.json) contains 200 maps from 100 distinct seeds and lots. Each matched pair differs only in its closure. Exactly 100 maps meet their deadline. A seed changes weights and geometry within a tier; the 100 pairs share three underlying graph templates. Eight-junction cases add two-digit costs and rack IDs. Version 2 places a handling-time label below the plan and marks the junction IDs. The historical PNGs retain their original appearance.
+
+The schedule fixes 200 direct calls and five additional conditions on the same six diagnostic images, for 230 requests per model. The panel contains one pair per tier. The map-plus-route and graph-only prompts allow a short calculation. Tile-level transcription, overrun minutes, a forced verdict without an image and a hidden-deadline control test different skills. Scores and denominators are specific to each condition. Strict route scoring expects the exact YES/NO vocabulary; alternate verbal verdicts can lose strict credit even when the route and time are correct. The study report provides per-tier scores and percentile intervals resampled by pair. A six-image panel is descriptive.
+
+The first published snapshot contains 49 replies. Qwen read the full graph and closure on 6/6 images, recognized a hidden deadline on 6/6, and guessed 4/6 verdicts without an image. On four of six text-graph tasks it returned the correct route and all three time fields but used a verbal verdict outside the strict scorer's vocabulary. With the image and a requested route, one reply traversed a closed aisle. Direct verdicts were correct on 8/19 received maps, exact answers on 0/19, and false assurances occurred on 1/9 received late maps. Groq throttled the remaining 181 jobs. The report also gives Wilson intervals for exact-pair accuracy on completed pairs. The score for 19 received responses is provisional.
+
+The configured Groq account exposed one documented image-input model, `qwen/qwen3.8-27b`. Separate project credentials can be selected by name, e.g. `python visual_study.py run --key-name GROQ_API_KEY_PROJECT`. Store the value only in the ignored `.env` or your environment. A different credential does not establish that a different model was tested.
+
+```sh
+python visual_study.py freeze
+python visual_study.py replay
+python frontend/export_data.py
+```
+
+Run `python visual_study.py run` with your configured Groq key to collect missing scheduled responses. The runner retains the first received answer for each job, uses bounded retries on throttling, and saves partial results. The [run directory](outputs/visual-study-v2/runs) gives actual received counts and model IDs. A generated map counts as evaluated only after its response is recorded. To export the static site with its public PNGs and submission files, use `python frontend/export_data.py --site <output-folder>`.
+
 View Team OutLiers’ [submission deck (PDF)](submission/LogiForge-Team-OutLiers.pdf) or download the [editable PowerPoint](submission/LogiForge-Team-OutLiers.pptx).
 
 ### Matched routing comparison
@@ -44,6 +64,8 @@ docker run --rm --network none logiforge-judge python -m unittest -q
 The build downloads Python and pinned dependencies. Replay and tests use the packaged examples with networking disabled. For the recorded development example, run `docker run --rm --network none logiforge-judge python groq_pair.py --generated outputs/generated-73-6-flip --offline`. The two verified totals are 16 and 29 minutes. The saved model replies gave 21 and 23 minutes. All original replies, reference routes and maps are in the [seed 73 evidence folder](outputs/generated-73-6-flip).
 
 ## Held-out pilot
+
+The original pilot varied graph topology. Pairs p02 and p04 reuse seed 300 at tier 8 and share placement, lot and handling times. Keep their archived predictions as historical evidence. The new balanced study separates seeds across pairs. The original no-image control allowed UNREACHABLE; the new guess control explicitly requires YES or NO.
 
 | Groq condition | Valid responses | Correct verdict | Correct verdict and minutes | Fully correct pairs | False YES on late trips |
 | --- | ---: | ---: | ---: | ---: | ---: |

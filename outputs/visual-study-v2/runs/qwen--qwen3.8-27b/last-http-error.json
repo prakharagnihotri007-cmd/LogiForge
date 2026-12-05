@@ -1,0 +1,13 @@
+{
+  "job": [
+    "p089/b",
+    "direct"
+  ],
+  "http_status": 429,
+  "limits": {
+    "Retry-After": "744",
+    "x-ratelimit-limit-tokens": "8000",
+    "x-ratelimit-remaining-tokens": "8000",
+    "x-ratelimit-reset-tokens": "1ms"
+  }
+}

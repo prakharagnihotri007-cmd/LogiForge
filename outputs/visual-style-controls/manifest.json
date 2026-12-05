@@ -1,0 +1,153 @@
+{
+  "items": [
+    {
+      "id": "p001/a",
+      "pair": "p001",
+      "tier": 5,
+      "seed": 20000,
+      "case": "flip",
+      "closed": "T0-T2",
+      "verdict": "YES",
+      "total_min": 22,
+      "route": [
+        "B0",
+        "B1",
+        "B2"
+      ],
+      "pixel_sha256": "ed18ebac825490eaa82b5e0e14883475e253fce1746e91fefcff74ba30cee361",
+      "source_pixel_sha256": "fc1aea1d96c0f7f239f0776fd7ed4237fa28689c5ae3bd8574553fab0531c1c0",
+      "rotation_degrees": 2
+    },
+    {
+      "id": "p001/b",
+      "pair": "p001",
+      "tier": 5,
+      "seed": 20000,
+      "case": "flip",
+      "closed": "B1-B2",
+      "verdict": "NO",
+      "total_min": 23,
+      "route": [
+        "B0",
+        "T0",
+        "T2",
+        "B2"
+      ],
+      "pixel_sha256": "bc2da72599d0d34e71d22345eee8f9380a519eb852da5297f9045f9a36ec2329",
+      "source_pixel_sha256": "14dfdd519b35ed78dd7684f125013feed37bef61d6bbc7165c87db2b764f6de1",
+      "rotation_degrees": 2
+    },
+    {
+      "id": "p002/a",
+      "pair": "p002",
+      "tier": 6,
+      "seed": 20001,
+      "case": "flip",
+      "closed": "B1-B2",
+      "verdict": "NO",
+      "total_min": 33,
+      "route": [
+        "B2",
+        "T2",
+        "T1",
+        "B1",
+        "B0"
+      ],
+      "pixel_sha256": "c585ab7a83c77dfb847e25822005c6497457475ab6cbd94d137facc41138866d",
+      "source_pixel_sha256": "6fd8aa5c1d28e468b05d1b2187d337b5a06ea428a106de8a5beefc8fa91ad480",
+      "rotation_degrees": -2
+    },
+    {
+      "id": "p002/b",
+      "pair": "p002",
+      "tier": 6,
+      "seed": 20001,
+      "case": "flip",
+      "closed": "T1-T2",
+      "verdict": "YES",
+      "total_min": 22,
+      "route": [
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "pixel_sha256": "8df41c28b4468caa39ee37efa96dbc59c643a5f424f36a5e95504b19e47a2d83",
+      "source_pixel_sha256": "86111a57f64950da88abc55102a8635015a2e8c84fd9a5f3274520871f96753e",
+      "rotation_degrees": -2
+    },
+    {
+      "id": "p003/a",
+      "pair": "p003",
+      "tier": 8,
+      "seed": 20002,
+      "case": "same-verdict",
+      "closed": "B2-B3",
+      "verdict": "YES",
+      "total_min": 69,
+      "route": [
+        "B3",
+        "T3",
+        "T2",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "pixel_sha256": "bb96d56c05654479452f7b385f30b18b40657eee5725df1e8354adb9cf43a6da",
+      "source_pixel_sha256": "e37c642663f334ef424fa8d888fb3028c095db95bdc277460ebe511ba2f3a0ad",
+      "rotation_degrees": 3
+    },
+    {
+      "id": "p003/b",
+      "pair": "p003",
+      "tier": 8,
+      "seed": 20002,
+      "case": "same-verdict",
+      "closed": "T0-T1",
+      "verdict": "YES",
+      "total_min": 42,
+      "route": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "pixel_sha256": "46c9e3cec51aad0e3bf32ca2e865bba40403181ff5c2ac9a69c92874bad0b258",
+      "source_pixel_sha256": "b06843efe9da729c445b878103643cffdd402f218eb9b1b696eb1c7f96b91a00",
+      "rotation_degrees": 3
+    }
+  ],
+  "schedule": [
+    [
+      "p001/a",
+      "direct"
+    ],
+    [
+      "p001/b",
+      "direct"
+    ],
+    [
+      "p002/a",
+      "direct"
+    ],
+    [
+      "p002/b",
+      "direct"
+    ],
+    [
+      "p003/a",
+      "direct"
+    ],
+    [
+      "p003/b",
+      "direct"
+    ]
+  ],
+  "prompts": {
+    "direct": "Travel starts at Inspect and ends at Cold room. Aisles are bidirectional. Include unloading and inspection once. Equality meets the deadline. Return JSON with verdict (YES or NO) and total_min (integer).",
+    "route": "Travel starts at Inspect and ends at Cold room. Aisles are bidirectional. Include unloading and inspection once. Equality meets the deadline. Work through the map. Return JSON with route (ordered junction IDs), closed (two endpoint IDs), travel_min, total_min, over_min (zero if on time), verdict, and a short calculation.",
+    "graph": "Travel starts at Inspect and ends at Cold room. Aisles are bidirectional. Include unloading and inspection once. Equality meets the deadline. Use the supplied graph. Return JSON with route (ordered junction IDs), closed (two endpoint IDs), travel_min, total_min, over_min, verdict, and a short calculation.",
+    "reading": "Transcribe the image. Return JSON with closed (two junction IDs) and aisles (list of objects with ends as two junction IDs and minutes as integer). Include the closed aisle.",
+    "guess": "The shipment is reachable. Without seeing the image, guess whether it meets the deadline. Choose YES or NO. Return JSON with verdict only.",
+    "missing-limit": "Travel starts at Inspect and ends at Cold room. Aisles are bidirectional. Include unloading and inspection once. Equality meets the deadline. Is there enough visible evidence to decide if the deadline is met? Return JSON with verdict YES, NO, or INSUFFICIENT_EVIDENCE if the deadline is absent."
+  }
+}

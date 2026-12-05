@@ -1,0 +1,45 @@
+{
+  "request_sha256": "1fee921e111deed095ea122392335f66966cbe71ef817c07cab6ea309f55aa1f",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-eb37f430-1bb5-432c-9755-dfc6c40b2d95",
+    "object": "chat.completion",
+    "created": 1796497651,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"closed\": [\"T0\", \"T1\"],\n  \"aisles\": [\n    {\n      \"ends\": [\n        \"T0\",\n        \"T1\"\n      ],\n      \"minutes\": 15\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"T2\"\n      ],\n      \"minutes\": 24\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"T3\"\n      ],\n      \"minutes\": 6\n    },\n    {\n      \"ends\": [\n        \"T0\",\n        \"B0\"\n      ],\n      \"minutes\": 24\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"B1\"\n      ],\n      \"minutes\": 21\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"B2\"\n      ],\n      \"minutes\": 24\n    },\n    {\n      \"ends\": [\n        \"T3\",\n        \"B3\"\n      ],\n      \"minutes\": 21\n    },\n    {\n      \"ends\": [\n        \"B0\",\n        \"B1\"\n      ],\n      \"minutes\": 9\n    },\n    {\n      \"ends\": [\n        \"B1\",\n        \"B2\"\n      ],\n      \"minutes\": 3\n    },\n    {\n      \"ends\": [\n        \"B2\",\n        \"B3\"\n      ],\n      \"minutes\": 24\n    }\n  ]\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.208979269,
+      "prompt_tokens": 1843,
+      "prompt_time": 0.153729369,
+      "completion_tokens": 379,
+      "completion_time": 0.500081584,
+      "total_tokens": 2222,
+      "total_time": 0.653810953
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_2510d2d224",
+    "x_groq": {
+      "id": "req_01m93sncq6erstfyvppdqc97h5",
+      "seed": 1830408842
+    },
+    "service_tier": "on_demand"
+  },
+  "request_pixel_sha256": "4b87d635734073fc384a7988c66806aa8d00f3b01ca4ba91189286ff523f89c7"
+}

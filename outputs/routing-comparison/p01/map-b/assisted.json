@@ -32,5 +32,6 @@
       "seed": 931284653
     },
     "service_tier": "on_demand"
-  }
+  },
+  "request_pixel_sha256": "809ddeccd5c946c52406df5dd245c64220c02552622e1e402388b85265fb8370"
 }

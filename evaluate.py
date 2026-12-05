@@ -118,6 +118,8 @@ def evaluate(root, *, live=False, submit=run_prepared, get_key=local_key):
     items = manifest["items"]
     yes = sum(row["verdict"] == "YES" for row in items)
     report = {"metrics": {c: summarize(items, readings[c]) for c in CONDITIONS},
+              "verdict_baselines": {"always_yes":yes,"always_no":len(items)-yes,
+                                    "majority":max(yes,len(items)-yes),"scheduled":len(items)},
               "always_yes": {"verdicts_correct": yes, "scheduled_images": len(items),
                              "false_yes": len(items)-yes, "reference_no": len(items)-yes},
               "manifest_sha256": digest((root / "manifest.json").read_bytes()),

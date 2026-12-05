@@ -189,5 +189,11 @@
       }
     }
   },
-  "manifest_sha256": "84d6db79df7bf86fda609879cd676af05ef4d088e9d3607ecebaf4d89dbe38d7"
+  "manifest_sha256": "84d6db79df7bf86fda609879cd676af05ef4d088e9d3607ecebaf4d89dbe38d7",
+  "verdict_baselines": {
+    "always_yes": 2,
+    "always_no": 6,
+    "majority": 6,
+    "scheduled": 8
+  }
 }

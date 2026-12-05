@@ -9,7 +9,7 @@ from tempfile import TemporaryDirectory
 
 from render_l7 import export_pair
 from routing import solve
-from trial_l7 import PROMPT, matches_saved_file, private_reference
+from trial_l7 import PROMPT, matches_saved_file, private_reference, publish_directory
 
 
 CASES = ("flip", "same-verdict", "harmless")
@@ -91,7 +91,8 @@ def generate_pair(seed, tier, case, output, *, omitted=(), split="development"):
     with TemporaryDirectory(dir=output.parent) as work:
         bundle = Path(work) / "pair"
         bundle.mkdir()
-        report = export_pair(scene, bundle)
+        archives = {f"{name}.png": output/name/"public/map.png" for name in ("map-a","map-b")}
+        report = export_pair(scene, bundle, archives=archives)
         for row in report["maps"]:
             public = bundle / Path(row["file"]).stem / "public"
             public.mkdir(parents=True)
@@ -113,7 +114,7 @@ def generate_pair(seed, tier, case, output, *, omitted=(), split="development"):
                     if not matches_saved_file(source, saved):
                         raise ValueError(f"Output already exists with different contents: {output}")
         else:
-            bundle.rename(output)
+            publish_directory(bundle, output)
     return report
 
 

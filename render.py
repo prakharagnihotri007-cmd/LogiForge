@@ -46,7 +46,10 @@ def render_map(scene, closed):
             xy = (x-27 if x < SIZE[0]//2 else x+27, y)
         else:
             xy = (x, y-26 if y < SIZE[1]//2 else y+26)
-        label(aisle["id"], xy, str(aisle["minutes"]), 22)
+        size = 18 if scene.get("edition") == 2 and aisle["minutes"] >= 10 else 22
+        if size == 18 and a[0] == b[0]:
+            xy = (x-30 if x < SIZE[0]//2 else x+30, y)
+        label(aisle["id"], xy, str(aisle["minutes"]), size)
         if aisle["id"] == closed:
             draw.rectangle((x-GAP_RADIUS, y-GAP_RADIUS, x+GAP_RADIUS, y+GAP_RADIUS), fill=FLOOR)
             r = MARK_RADIUS
@@ -62,7 +65,12 @@ def render_map(scene, closed):
         draw.rounded_rectangle((x-63, y+47, x+63, y+78), radius=5, fill="#D9E7DD")
         label("bay_"+key, (x, y+62), title)
     draw.rounded_rectangle((350, 424, 514, 455), radius=5, fill="#E9E0C8")
-    label("dock", (432, 439), "Unloading dock")
+    if scene.get("edition") == 2:
+        label("dock", (432, 439), "Handling time only", 16)
+        for key,(x,y) in nodes.items():
+            label("junction_"+key, (x+16,y-22 if key.startswith("T") else y+22), key, 15)
+    else:
+        label("dock", (432, 439), "Unloading dock")
     label("legend", (36, 503), "Aisle numbers = travel minutes     /     X = closed aisle", 17, "lm")
     draw.line((32, 529, 832, 529), fill="#C4CFC3")
     label("dwell", (36, 554), f"Unload {scene['unload_min']} min   +   inspect {scene['inspect_min']} min   +   travel", 20, "lm")

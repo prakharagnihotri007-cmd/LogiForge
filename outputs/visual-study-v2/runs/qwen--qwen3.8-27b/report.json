@@ -1,0 +1,589 @@
+{
+  "metrics": {
+    "direct": {
+      "received": 19,
+      "scheduled": 200,
+      "correct": 0,
+      "pair_bootstrap_95": null,
+      "complete_pairs": 4,
+      "exact_pairs": 0,
+      "exact_pair_wilson_95": [
+        0,
+        0.49
+      ],
+      "tiers": {
+        "5": [
+          0,
+          7
+        ],
+        "6": [
+          0,
+          7
+        ],
+        "8": [
+          0,
+          5
+        ]
+      }
+    },
+    "route": {
+      "received": 6,
+      "scheduled": 6,
+      "correct": 0,
+      "pair_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "complete_pairs": 3,
+      "exact_pairs": 0,
+      "exact_pair_wilson_95": [
+        0,
+        0.561
+      ],
+      "tiers": {
+        "5": [
+          0,
+          2
+        ],
+        "6": [
+          0,
+          2
+        ],
+        "8": [
+          0,
+          2
+        ]
+      }
+    },
+    "reading": {
+      "received": 6,
+      "scheduled": 6,
+      "correct": 6,
+      "pair_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "complete_pairs": 3,
+      "exact_pairs": 3,
+      "exact_pair_wilson_95": [
+        0.439,
+        1
+      ],
+      "tiers": {
+        "5": [
+          2,
+          2
+        ],
+        "6": [
+          2,
+          2
+        ],
+        "8": [
+          2,
+          2
+        ]
+      }
+    },
+    "graph": {
+      "received": 6,
+      "scheduled": 6,
+      "correct": 0,
+      "pair_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "complete_pairs": 3,
+      "exact_pairs": 0,
+      "exact_pair_wilson_95": [
+        0,
+        0.561
+      ],
+      "tiers": {
+        "5": [
+          0,
+          2
+        ],
+        "6": [
+          0,
+          2
+        ],
+        "8": [
+          0,
+          2
+        ]
+      }
+    },
+    "guess": {
+      "received": 6,
+      "scheduled": 6,
+      "correct": 4,
+      "pair_bootstrap_95": [
+        0.5,
+        1.0
+      ],
+      "complete_pairs": 3,
+      "exact_pairs": 1,
+      "exact_pair_wilson_95": [
+        0.061,
+        0.792
+      ],
+      "tiers": {
+        "5": [
+          1,
+          2
+        ],
+        "6": [
+          1,
+          2
+        ],
+        "8": [
+          2,
+          2
+        ]
+      }
+    },
+    "missing-limit": {
+      "received": 6,
+      "scheduled": 6,
+      "correct": 6,
+      "pair_bootstrap_95": [
+        1.0,
+        1.0
+      ],
+      "complete_pairs": 3,
+      "exact_pairs": 3,
+      "exact_pair_wilson_95": [
+        0.439,
+        1
+      ],
+      "tiers": {
+        "5": [
+          2,
+          2
+        ],
+        "6": [
+          2,
+          2
+        ],
+        "8": [
+          2,
+          2
+        ]
+      }
+    }
+  },
+  "rows": [
+    {
+      "id": "p003/a",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p001/b",
+      "mode": "route",
+      "tier": 5,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p002/b",
+      "mode": "guess",
+      "tier": 6,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p002/b",
+      "mode": "graph",
+      "tier": 6,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p001/a",
+      "mode": "route",
+      "tier": 5,
+      "correct": false,
+      "observation": "route uses closed aisle"
+    },
+    {
+      "id": "p001/b",
+      "mode": "reading",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p003/a",
+      "mode": "guess",
+      "tier": 8,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p003/b",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p001/a",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p001/a",
+      "mode": "guess",
+      "tier": 5,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p002/a",
+      "mode": "missing-limit",
+      "tier": 6,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p003/a",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p002/b",
+      "mode": "missing-limit",
+      "tier": 6,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p001/b",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p001/b",
+      "mode": "guess",
+      "tier": 5,
+      "correct": false,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p001/a",
+      "mode": "graph",
+      "tier": 5,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p001/a",
+      "mode": "missing-limit",
+      "tier": 5,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p003/a",
+      "mode": "graph",
+      "tier": 8,
+      "correct": false,
+      "observation": "longer legal route"
+    },
+    {
+      "id": "p002/a",
+      "mode": "reading",
+      "tier": 6,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p002/a",
+      "mode": "guess",
+      "tier": 6,
+      "correct": false,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p002/b",
+      "mode": "reading",
+      "tier": 6,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p001/b",
+      "mode": "graph",
+      "tier": 5,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p002/b",
+      "mode": "route",
+      "tier": 6,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p003/b",
+      "mode": "guess",
+      "tier": 8,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p003/b",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p002/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p003/b",
+      "mode": "route",
+      "tier": 8,
+      "correct": false,
+      "observation": "longer legal route"
+    },
+    {
+      "id": "p002/a",
+      "mode": "graph",
+      "tier": 6,
+      "correct": false,
+      "observation": "longer legal route"
+    },
+    {
+      "id": "p003/a",
+      "mode": "route",
+      "tier": 8,
+      "correct": false,
+      "observation": "invalid route endpoints"
+    },
+    {
+      "id": "p003/b",
+      "mode": "graph",
+      "tier": 8,
+      "correct": false,
+      "observation": "correct route and times; noncanonical verdict wording"
+    },
+    {
+      "id": "p001/a",
+      "mode": "reading",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p003/a",
+      "mode": "missing-limit",
+      "tier": 8,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p001/b",
+      "mode": "missing-limit",
+      "tier": 5,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p003/b",
+      "mode": "missing-limit",
+      "tier": 8,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p002/a",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p002/a",
+      "mode": "route",
+      "tier": 6,
+      "correct": false,
+      "observation": "reported arithmetic mismatch"
+    },
+    {
+      "id": "p047/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p021/a",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p070/a",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p080/a",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p098/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p013/a",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p049/b",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p062/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p094/b",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p081/b",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p094/a",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p057/b",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p053/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    }
+  ],
+  "direct_verdicts": {
+    "received": 19,
+    "correct": 8,
+    "false_yes": 1,
+    "late_received": 9
+  },
+  "baselines": {
+    "always_yes": 100,
+    "always_no": 100,
+    "majority": 100,
+    "scheduled": 200
+  }
+}

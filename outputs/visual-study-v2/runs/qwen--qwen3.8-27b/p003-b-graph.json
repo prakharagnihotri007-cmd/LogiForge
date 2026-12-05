@@ -1,0 +1,45 @@
+{
+  "request_sha256": "c06f4319140465dc05511fa4a5816206a12ec064ae40182515e54b32fc218571",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "response": {
+    "id": "chatcmpl-b028bf87-d21f-4137-9766-7de7f66e8b97",
+    "object": "chat.completion",
+    "created": 1796497954,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"route\": [\n    \"B3\",\n    \"B2\",\n    \"B1\",\n    \"B0\"\n  ],\n  \"closed\": [\n    \"T0\",\n    \"T1\"\n  ],\n  \"travel_min\": 36,\n  \"total_min\": 42,\n  \"over_min\": 0,\n  \"verdict\": \"Equality meets the deadline.\",\n  \"calculation\": \"Travel: B3->B2 (24) + B2->B1 (3) + B1->B0 (9) = 36 min. Total: 36 + 3 (unload) + 3 (inspect) = 42 min. Over: max(0, 42 - 69) = 0 min.\"\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.053352651,
+      "prompt_tokens": 398,
+      "prompt_time": 0.028004199,
+      "completion_tokens": 188,
+      "completion_time": 0.378647675,
+      "total_tokens": 586,
+      "total_time": 0.406651874
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a1293f40b5",
+    "x_groq": {
+      "id": "req_01m93symveekprbw51r24awfzq",
+      "seed": 1828711054
+    },
+    "service_tier": "on_demand"
+  },
+  "request_pixel_sha256": "c06f4319140465dc05511fa4a5816206a12ec064ae40182515e54b32fc218571"
+}

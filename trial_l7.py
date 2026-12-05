@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
@@ -34,6 +35,18 @@ def matches_saved_file(source, saved):
     return source.read_bytes() == saved.read_bytes()
 
 
+def publish_directory(staged, target):
+    # Windows scanners can transiently hold a handle on a newly written PNG.
+    for delay in (0.05, 0.1, 0.2, 0.4, 0.8, None):
+        try:
+            staged.rename(target)
+            return
+        except PermissionError as error:
+            if getattr(error, "winerror", None) not in (5, 32) or target.exists() or delay is None:
+                raise
+            time.sleep(delay)
+
+
 def private_reference(row, prompt):
     return {
         "purpose": "single-image development trial",
@@ -55,7 +68,7 @@ def prepare(target, image_name="map-b.png", *, allowance_min=None):
         work = Path(work)
         # Regenerate and independently validate both twins before selecting one.
         export = work / "export"
-        pair = export_pair(scene, export)
+        pair = export_pair(scene, export, archives={image_name: target/"public/map.png"})
         row = next(item for item in pair["maps"] if item["file"] == image_name)
         image = (export / row["file"]).read_bytes()
         if digest(image) != row["sha256"]:
@@ -77,7 +90,7 @@ def prepare(target, image_name="map-b.png", *, allowance_min=None):
             if {f.name for f in (target / "public").iterdir()} != {"map.png", "prompt.txt"}:
                 raise ValueError("Unexpected files in public trial folder. Use a fresh --dir.")
         else:
-            bundle.rename(target)
+            publish_directory(bundle, target)
 
 
 def unique_fields(pairs):

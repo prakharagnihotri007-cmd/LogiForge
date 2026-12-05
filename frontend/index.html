@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101e2c" />
+    <title>LogiForge · Warehouse explorer</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="data.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to workspace</a>
+    <header>
+      <div class="top">
+        <a class="brand" href="#explorer"
+          ><span class="brandmark" aria-hidden="true">▰</span>LogiForge</a
+        ><span class="divider"></span
+        ><span class="branddetail">Benchmark workspace</span>
+        <nav aria-label="Workspace">
+          <a href="#explorer">Explorer</a><a href="#results">Results</a
+          ><a href="#resources">Resources</a>
+        </nav>
+        <a
+          class="github"
+          href="https://github.com/prakharagnihotri007-cmd/LogiForge"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main id="main">
+      <div class="crumb">
+        Workspace <span>/</span> <b id="location">Explorer</b>
+      </div>
+      <div class="headline">
+        <div>
+          <h1 id="title">Warehouse explorer</h1>
+          <p id="subtitle">
+            Inspect a floor plan, trace the fastest open route and compare the
+            model’s answer.
+          </p>
+        </div>
+        <label id="experimentLabel"
+          >Experiment<select id="experiment"></select
+        ></label>
+      </div>
+      <div id="content"></div>
+    </main>
+    <footer>
+      LogiForge <span>Team OutLiers · Innodata AI Hackathon</span>
+    </footer>
+    <dialog id="modal">
+      <div>
+        <h2 id="modalTitle">Original warehouse PNG</h2>
+        <button id="close" aria-label="Close dialog">Close</button>
+      </div>
+      <section id="modalBody"></section>
+    </dialog>
+  </body>
+</html>

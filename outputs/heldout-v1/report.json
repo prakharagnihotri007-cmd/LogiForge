@@ -23,6 +23,12 @@
       "reference_no": 4
     }
   },
+  "verdict_baselines": {
+    "always_yes": 4,
+    "always_no": 4,
+    "majority": 4,
+    "scheduled": 8
+  },
   "always_yes": {
     "verdicts_correct": 4,
     "scheduled_images": 8,

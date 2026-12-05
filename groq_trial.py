@@ -4,6 +4,7 @@ import base64
 import getpass
 import json
 import os
+import re
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
@@ -86,13 +87,15 @@ def run_prepared(trial, key, send=call_groq, *, condition="image"):
     return folder, report
 
 
-def local_key():
-    key = os.environ.get("GROQ_API_KEY", "").strip()
+def local_key(variable="GROQ_API_KEY"):
+    if not re.fullmatch(r"GROQ_API_KEY(?:_[A-Z0-9_]+)?", variable):
+        raise ValueError("Use a GROQ_API_KEY variable name, optionally with a project suffix.")
+    key = os.environ.get(variable, "").strip()
     env_file = Path(__file__).resolve().with_name(".env")
     if not key and env_file.is_file():
         for line in env_file.read_text(encoding="utf-8-sig").splitlines():
             name, sep, value = line.partition("=")
-            if sep and name.strip() == "GROQ_API_KEY":
+            if sep and name.strip() == variable:
                 key = value.strip()
                 if len(key) >= 2 and key[0] == key[-1] and key[0] in {"'", '"'}:
                     key = key[1:-1].strip()
@@ -100,7 +103,7 @@ def local_key():
     if not key and sys.stdin.isatty():
         key = getpass.getpass("Paste one Groq API key here (hidden), then press Enter: ").strip()
     if not key:
-        sys.exit("Set GROQ_API_KEY in the LogiForge .env file or use the hidden terminal prompt.")
+        sys.exit(f"Set {variable} in the LogiForge .env file or use the hidden terminal prompt.")
     return key
 
 

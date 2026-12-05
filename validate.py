@@ -3,7 +3,7 @@
 from itertools import combinations
 from math import dist
 
-from PIL import ImageChops
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 
 from render import GAP_RADIUS, LANE_RADIUS, MARK_RADIUS, NODE_RADIUS, SIZE
 
@@ -124,6 +124,41 @@ def validate_pixels(scene, closed, image):
         raise ValueError("Closure X is too close to an open aisle.")
     return {"centroid_px": [cx,cy], "centroid_error_px": error,
             "nearest_open_aisle_px": nearest}
+
+
+def validate_readings(scene, closed, image):
+    """Compare printed glyphs, bay endpoints and the open graph with the reference."""
+    from assisted import read_geometry
+    from render import FLOOR, INK
+
+    def printed(value, box, origin, size, anchor, background):
+        actual = image.crop(box).convert("RGB")
+        expected = Image.new("RGB", actual.size, background)
+        ImageDraw.Draw(expected).text(origin, value, font=ImageFont.load_default(size=size),
+                                      anchor=anchor, fill=INK)
+        if ImageChops.difference(actual, expected).getbbox():
+            raise ValueError(f"Raster transcription mismatch for {value!r}.")
+
+    nodes = scene["floor_plan"]["nodes"]
+    open_edges, _, bays = read_geometry(image.convert("RGB"))
+    expected = {frozenset(tuple(nodes[n]) for n in a["ends"]) for a in scene["aisles"]
+                if a["id"] != closed}
+    if {frozenset(edge) for edge in open_edges} != expected or set(bays) != {
+            tuple(nodes[scene[k]]) for k in ("start","goal")}:
+        raise ValueError("Decoded aisle geometry differs from the reference.")
+    for aisle in scene["aisles"]:
+        (ax,ay),(bx,by) = (nodes[n] for n in aisle["ends"])
+        x,y = (ax+bx)//2,(ay+by)//2
+        size = 18 if scene.get("edition") == 2 and aisle["minutes"] >= 10 else 22
+        if ax == bx:
+            offset = 30 if size == 18 else 27
+            x += -offset if x < SIZE[0]//2 else offset
+        else:
+            y += -26 if y < SIZE[1]//2 else 26
+        printed(str(aisle["minutes"]), (x-14,y-12,x+15,y+13), (14,12),size,"mm",FLOOR)
+    printed(f"Unload {scene['unload_min']} min   +   inspect {scene['inspect_min']} min   +   travel",
+            (16,533,490,580),(20,21),20,"lm","#FCFBF6")
+    printed(f"Limit {scene['allowance_min']} min",(620,533,850,580),(208,21),20,"rm","#FCFBF6")
 
 
 def validate_twins(scene, first, second):

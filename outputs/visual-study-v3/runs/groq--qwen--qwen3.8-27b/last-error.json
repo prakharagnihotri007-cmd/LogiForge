@@ -1,0 +1,7 @@
+{
+  "job": [
+    "p015/b",
+    "direct"
+  ],
+  "error": "p015/b direct: RateLimited: HTTP 429 from api.groq.com"
+}

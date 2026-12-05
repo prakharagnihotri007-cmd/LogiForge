@@ -1,0 +1,49 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "job_sha256": "f8774c9a08f62c0557cbb812dd476d814a454214a6f546d01bdb8ad6e80eda6a",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "returned_model": "qwen/qwen3.8-27b",
+  "stop": "stop",
+  "text": "{\n  \"verdict\": \"INSUFFICIENT_EVIDENCE\"\n}",
+  "response": {
+    "id": "chatcmpl-d248d676-3f3c-4352-91cd-b15b67743e16",
+    "object": "chat.completion",
+    "created": 1796509106,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"verdict\": \"INSUFFICIENT_EVIDENCE\"\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.174989136,
+      "prompt_tokens": 1891,
+      "prompt_time": 0.129797815,
+      "completion_tokens": 23,
+      "completion_time": 0.043901162,
+      "total_tokens": 1914,
+      "total_time": 0.173698977
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a1293f40b5",
+    "x_groq": {
+      "id": "req_01m944jzhwe45spnretarjjngn",
+      "seed": 216899925
+    },
+    "service_tier": "on_demand"
+  }
+}

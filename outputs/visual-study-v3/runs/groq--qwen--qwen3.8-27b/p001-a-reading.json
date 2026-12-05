@@ -1,0 +1,49 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "job_sha256": "534ade2622dd061d619e9138874bfaa455b060ca8eabfe6016b0cf8c27ceedb1",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "returned_model": "qwen/qwen3.8-27b",
+  "stop": "stop",
+  "text": "{\n  \"closed\": [\n    \"T0\",\n    \"B0\"\n  ],\n  \"aisles\": [\n    {\n      \"ends\": [\n        \"T0\",\n        \"T2\"\n      ],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"B2\"\n      ],\n      \"minutes\": 3\n    },\n    {\n      \"ends\": [\n        \"B2\",\n        \"B1\"\n      ],\n      \"minutes\": 2\n    },\n    {\n      \"ends\": [\n        \"B1\",\n        \"B0\"\n      ],\n      \"minutes\": 5\n    },\n    {\n      \"ends\": [\n        \"T0\",\n        \"B0\"\n      ],\n      \"minutes\": 8\n    }\n  ]\n}",
+  "response": {
+    "id": "chatcmpl-12d707b9-ecd6-4f41-aa93-d36ddf0e558a",
+    "object": "chat.completion",
+    "created": 1796508928,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"closed\": [\n    \"T0\",\n    \"B0\"\n  ],\n  \"aisles\": [\n    {\n      \"ends\": [\n        \"T0\",\n        \"T2\"\n      ],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"B2\"\n      ],\n      \"minutes\": 3\n    },\n    {\n      \"ends\": [\n        \"B2\",\n        \"B1\"\n      ],\n      \"minutes\": 2\n    },\n    {\n      \"ends\": [\n        \"B1\",\n        \"B0\"\n      ],\n      \"minutes\": 5\n    },\n    {\n      \"ends\": [\n        \"T0\",\n        \"B0\"\n      ],\n      \"minutes\": 8\n    }\n  ]\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.178186341,
+      "prompt_tokens": 1853,
+      "prompt_time": 0.127290427,
+      "completion_tokens": 210,
+      "completion_time": 0.416801957,
+      "total_tokens": 2063,
+      "total_time": 0.544092384
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a1293f40b5",
+    "x_groq": {
+      "id": "req_01m944dj8debtt12x0t6enk3cg",
+      "seed": 2078513260
+    },
+    "service_tier": "on_demand"
+  }
+}

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>LogiForge project concept</title>
+<style>
+@page { size: A4; margin: 16mm 17mm 14mm; }
+body { font: 10.4pt/1.45 Arial, sans-serif; color: #242b30; margin: 0; }
+.kicker { font-size: 8.5pt; letter-spacing: .12em; color: #195c7b; font-weight: bold; }
+h1 { font-size: 22pt; margin: 2px 0 2px; color: #192b34; }
+.lede { font-size: 11.5pt; color: #344f59; margin: 0 0 8px; }
+h2 { font-size: 11.5pt; color: #195c7b; margin: 12px 0 3px; border-top: 1px solid #c9d8dc; padding-top: 7px; }
+p { margin: 0 0 5px; }
+.maps { display: flex; gap: 12px; margin: 6px 0 2px; }
+.maps figure { margin: 0; flex: 1; }
+.maps img { width: 100%; border: 1px solid #c9d8dc; }
+figcaption { font-weight: bold; color: #195c7b; margin-top: 3px; }
+figcaption.no { color: #8d4b18; }
+.page { page-break-after: always; }
+.foot { margin-top: 10px; font-size: 8.5pt; color: #5b6d73; }
+</style></head><body>
+<div class="page">
+<div class="kicker">PROJECT CONCEPT / IMPLEMENTED SCOPE</div>
+<h1>LogiForge warehouse benchmark</h1>
+<p class="lede">Can a vision model work out the earliest cold-room arrival from a marked floor plan, and does it change its answer when only the closure moves?</p>
+<h2>The warehouse decision</h2>
+<p>A pallet has a lot-specific time limit. Unloading and inspection take printed amounts of time. Travel starts at Inspect, aisles run both ways, their labels give travel minutes, and a red X closes one aisle. Arriving exactly at the limit counts as on time. The benchmark measures whether a model promises a deadline the map cannot support.</p>
+<h2>One move changes the answer</h2>
+<p>Lot L7 allows 20 minutes and handling takes 9 in both maps. Moving the only closure changes the fastest open trip from 6 to 14 travel minutes.</p>
+<div class="maps">
+<figure><img src="../outputs/l7/map-a.png" alt="Lot L7 map A"><figcaption>Map A · YES, 15 min</figcaption></figure>
+<figure><img src="../outputs/l7/map-b.png" alt="Lot L7 map B"><figcaption class="no">Map B · NO, 23 min</figcaption></figure>
+</div>
+<h2>How the benchmark works</h2>
+<p>A seed selects the layout, aisle minutes, handling times, the limit and two closures. NetworkX solves each twin and a separate search enumerates every legal route to confirm the minimum. Pillow renders the map; raster checks then read back the closure position, every printed number, the open aisles and the region that changed between twins. A map that fails any check is never saved.</p>
+<h2>What the frontend shows</h2>
+<p>Choose an experiment, pair and twin to see the public PNG, the verified route, the timing breakdown and every saved model reply. The results view lists each condition with its denominator next to constant-guess baselines. It opens offline from <i>frontend/index.html</i>.</p>
+<div class="foot">Team OutLiers / Innodata AI Hackathon / Track 2 · 1/2</div>
+</div>
+
+<div class="kicker">PROJECT CONCEPT / INTERPRETING RESULTS</div>
+<h1>What the evidence supports</h1>
+<p class="lede">Version 3 of the study, the earlier experiments and the limits of the implemented system.</p>
+<h2>Why the maps vary</h2>
+<p>The version 3 study holds 200 maps in 100 seeded pairs on 5, 6 and 8 junctions, 100 on time and 100 late. Removing up to two aisles per seed gives 26 layouts, aisle times grow with the tier, and racks on larger maps print BIN numbers that are not travel times. Closing an aisle can flip the verdict, lengthen the route without flipping it, or change nothing. Limits are drawn around both totals, so copying the printed limit as the total is exact on only 12/200 maps.</p>
+<h2>What can diagnose a failure</h2>
+<p>All 200 maps get the direct question. Thirty panel maps also get route plus calculation, aisle transcription, the graph as text, a forced guess without the image, a blanked limit and a scan-style copy, so a wrong total can be traced to reading, routing or arithmetic. Each condition is scored against the verified answer with its own denominator.</p>
+<h2>Results for the tested model</h2>
+<p>Groq's qwen/qwen3.8-27b answered 77 of 380 scheduled requests. It transcribed every aisle time and the closed aisle on 7/7 panel maps and reported a blanked limit as missing on 11/11. Its direct answers had the exact verdict and total on 0/8 maps and the right verdict on 2/8, against 100/200 for a constant guess, with 4 false YES answers on 4 late trips. Route answers used the closed aisle 3 times and reported sums that did not match their own steps 6 times. The model sees the map; it does not reliably search it.</p>
+<h2>Earlier experiments</h2>
+<p>In an eight-map comparison, an assisted system in which the model only transcribed number crops and code did the routing was exact on 8/8 maps, against 0/8 for direct answers. That system knows this renderer's palette and layout, so its score applies to native LogiForge maps only. Version 2 of the study is kept frozen; its deadlines let a limit-copying answer score 88/200, which is why version 3 replaced it.</p>
+<h2>Limits and future work</h2>
+<p>One model was tested, because it was the image model available to the team's Groq account. Claude, GPT and Gemini adapters are implemented and tested offline; running them needs provider keys and no code changes. Next steps are more renderer styles and real warehouse plans. The system models travel and handling on synthetic maps, not a full warehouse operation.</p>
+<div class="foot">Team OutLiers / Innodata AI Hackathon / Track 2 · 2/2</div>
+</body></html>

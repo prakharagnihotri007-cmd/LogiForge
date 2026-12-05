@@ -575,6 +575,17 @@ $("experiment").onchange = (e) => {
   letter = "a";
   render();
 };
+// Links such as ?set=visual-study-v3&pair=p003&map=b#explorer open one map.
+const query = new URLSearchParams(location.search);
+if (sets[query.get("set")]) {
+  dataset = query.get("set");
+  $("experiment").value = dataset;
+  const maps = sets[dataset].maps;
+  pair = maps.some((m) => m.pair === query.get("pair"))
+    ? query.get("pair")
+    : maps[0].pair;
+  letter = query.get("map") === "b" ? "b" : "a";
+}
 $("close").onclick = () => $("modal").close();
 window.addEventListener("hashchange", render);
 render();

@@ -4,7 +4,29 @@ LogiForge generates paired warehouse maps and checks whether a vision model can 
 
 ## Judge quick start
 
-Open [the warehouse explorer](frontend/index.html) from a local checkout. It works offline by opening the HTML file directly. Choose an experiment and a twin to see the public PNG, verified route, timing breakdown and saved responses. Results includes the always-YES, always-NO and majority baselines. Resources opens the [implemented project concept](submission/project-concept.pdf), note, slides and walkthrough.
+Open [the warehouse explorer](frontend/index.html) from a local checkout. It works offline by opening the HTML file directly. Choose an experiment and a twin to see the public PNG, verified route, timing breakdown and saved responses. Results includes the always-YES, always-NO and majority baselines. Resources opens the [implemented project concept](submission/project-concept.pdf), note, slides and walkthrough. A link such as `frontend/index.html?set=visual-study-v3&pair=p003&map=b#explorer` opens one map directly.
+
+### Setup
+
+Python 3.13 with the pinned packages is enough for generation, validation, tests and offline replay. No API key is needed for any of these.
+
+```sh
+python -m pip install -r requirements.txt
+python -m unittest                                   # every test, no network
+python visual_study_v3.py freeze                     # rebuild and validate the 200 maps
+python visual_study_v3.py replay --provider groq     # rescore the saved Groq replies
+python frontend/export_data.py                       # refresh the explorer snapshot
+```
+
+### How this answers the challenge
+
+| The challenge asks for | Where LogiForge does it |
+| --- | --- |
+| Synthetic images | `generate.py` seeds weighted floor plans; `visual_study_v3.py` draws 200 PNGs in 100 matched twins, plus scan-style copies |
+| Visual questions | Seven conditions per map: direct verdict, route and calculation, aisle transcription, graph as text, guess without the image, hidden limit, scan-style copy |
+| Verified answers | NetworkX Dijkstra (`routing.py`) checked by exhaustive route enumeration (`verify.py`); closure mark, printed digits, decoded graph and twin difference checked from pixels (`validate.py`) |
+| Model evaluation | `providers.py` sends the same frozen requests to Groq, OpenAI, Anthropic or Gemini; replies are saved with a request digest and rescored offline |
+| Strengths and weaknesses | Per-condition scores with Wilson intervals, per-tier counts, error labels (closed aisle used, longer route, arithmetic mismatch) and constant-guess baselines |
 
 ### Visual study v3
 
@@ -26,6 +48,24 @@ python visual_study_v3.py replay --provider groq     # rescore saved replies off
 ```
 
 Each provider reads its key from the environment or the ignored `.env` file: `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`. Use `--key-name` to choose another variable with the same prefix. Claude runs need the Anthropic SDK (`python -m pip install -r requirements-models.txt`). Replies are saved under `outputs/visual-study-v3/runs/<provider>--<model>/` with the raw response, the extracted text and a digest of the exact request, so `replay` rescoring needs no key. A throttled run stops new requests, saves its partial report and continues from the first missing job when rerun. Claude requests do not use a refusal fallback, so every score belongs to the model named in the run.
+
+#### First Groq results (77 of 380 replies)
+
+The [Groq run](outputs/visual-study-v3/runs/groq--qwen--qwen3.8-27b/report.json) of `qwen/qwen3.8-27b` stopped at 77 of 380 replies when the account reached Groq's limit of 200,000 tokens per day (the saved replies average about 1,350 tokens each). The schedule asks the diagnostic panel first, so most replies come from the 30 panel maps; the direct arm has 8 of its 200 maps so far. Rerunning `run --provider groq` continues from the first missing job. These counts are small and the intervals wide:
+
+| Condition | Correct | Wilson 95% |
+| --- | ---: | ---: |
+| Direct question: verdict and total | 0/8 | 0–32% |
+| Direct question: verdict only | 2/8 | 7–59% |
+| False YES on late trips (direct) | 4/4 | 51–100% |
+| Aisle transcription with the closed aisle | 7/7 | 65–100% |
+| Route and time from the image | 5/15 | 15–58% |
+| Route and time from the graph as text | 7/12 | 32–81% |
+| Forced verdict without the image | 8/16 | 28–72% |
+| Hidden limit reported as missing | 11/11 | 74–100% |
+| Scan-style copy: verdict and total | 0/8 | 0–32% |
+
+The pattern so far: the model reads the map, including every aisle time beside BIN distractors, but does not route reliably. Of 15 route answers from the image, 3 used the closed aisle, 6 reported totals that disagree with their own steps and 1 chose a longer legal route. With the graph given as text, 4 of 12 still chose a longer route. This agrees with the routing comparison below, where letting code do the routing on the model's readings was exact on 8/8 maps.
 
 ### Balanced visual study (v2, historical)
 
@@ -70,9 +110,9 @@ python assisted.py outputs/routing-comparison/p01/map-a/public/map.png --reading
 
 Omit `--reading-sheet reading.png` to get a live assisted decision with the configured Groq key. `python compare_routing.py run --out <new-folder>` repeats both arms on the published maps and resumes missing responses if interrupted. Use fresh layouts for a future held-out claim.
 
-### Original pilot and walkthrough
+### Walkthrough, note and original pilot
 
-Watch the [captioned walkthrough](submission/walkthrough.mp4) or read the [one-page technical note](submission/technical-note.pdf). The walkthrough follows development seed 73 through generation, image validation, two saved Groq responses and exact scoring. It ends with a separate held-out case and the pilot report.
+Watch the [narrated, captioned walkthrough](submission/walkthrough.mp4) (about three minutes) or read the [two-page technical note](submission/technical-note.pdf). The walkthrough covers the task, generation, independent validation, real test and replay output, the explorer and the first version 3 results. The note and the [project concept](submission/project-concept.pdf) are printed from the HTML files beside them.
 
 From the repository root, build once, then replay the pilot offline:
 

@@ -5,13 +5,13 @@
     {
       "step": "Unit and regression tests",
       "status": "PASS",
-      "seconds": 17.5,
+      "seconds": 18.7,
       "command": "python.exe -m unittest -v"
     },
     {
       "step": "Rebuild and validate the 200-map v3 study",
       "status": "PASS",
-      "seconds": 8.0,
+      "seconds": 8.2,
       "command": "python.exe visual_study_v3.py freeze --out <scratch>\\visual-study-v3"
     },
     {
@@ -23,7 +23,7 @@
     {
       "step": "Mutation check over all v3 maps",
       "status": "PASS",
-      "seconds": 13.9,
+      "seconds": 14.2,
       "command": "python.exe mutation_check.py"
     },
     {
@@ -41,19 +41,19 @@
     {
       "step": "Replay visual study v2",
       "status": "PASS",
-      "seconds": 0.6,
+      "seconds": 0.7,
       "command": "python.exe visual_study.py replay"
     },
     {
       "step": "Replay v3 run groq--qwen--qwen3.8-27b",
       "status": "PASS",
-      "seconds": 0.8,
+      "seconds": 0.9,
       "command": "python.exe visual_study_v3.py replay --provider groq --model qwen/qwen3.8-27b"
     },
     {
       "step": "Failure cases of groq--qwen--qwen3.8-27b",
       "status": "PASS",
-      "seconds": 0.5,
+      "seconds": 0.4,
       "command": "python.exe failure_cases.py outputs\\visual-study-v3\\runs\\groq--qwen--qwen3.8-27b"
     }
   ],

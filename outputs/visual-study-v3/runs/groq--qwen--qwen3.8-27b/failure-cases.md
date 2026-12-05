@@ -1,14 +1,14 @@
 # Failure cases: groq--qwen--qwen3.8-27b
 
-39 of 77 received replies are scored incorrect. Each row gives the verified answer and the model's reply as saved.
+41 of 79 received replies are scored incorrect. Each row gives the verified answer and the model's reply as saved.
 
 | Condition | Error label | Replies |
 | --- | --- | ---: |
-| direct | cause unobserved | 8 |
+| direct | cause unobserved | 9 |
 | graph | longer legal route | 4 |
 | graph | reported arithmetic mismatch | 1 |
 | guess | forced verdict | 8 |
-| route | longer legal route | 1 |
+| route | longer legal route | 2 |
 | route | reported arithmetic mismatch | 6 |
 | route | route uses closed aisle | 3 |
 | scan | cause unobserved | 8 |
@@ -23,6 +23,7 @@
 | p012/b | direct | NO, 61 min via B3→B2→B1→B0 | `{"verdict": "YES", "total_min": 54}` | cause unobserved |
 | p013/b | direct | NO, 23 min via B0→T0→T2→B2 | `{"verdict": "YES", "total_min": 19}` | cause unobserved |
 | p015/a | direct | YES, 79 min via B0→T0→T1→T2→T3→B3 | `{"verdict": "YES", "total_min": 98}` | cause unobserved |
+| p015/b | direct | NO, 104 min via B0→B1→B2→T2→T3→B3 | `{"verdict": "YES", "total_min": 98}` | cause unobserved |
 | p003/b | graph | NO, 114 min via B3→T3→T2→B2→B1→T1→T0→B0 | `{ "route": [ "B3", "T3", "T2", "B2", "B1", "T1", "T0", "B0" ], "closed": [ "B2", "B3" ], "travel_min": 115, "total_min": 123, "over_min": 10, "verdic…` | reported arithmetic mismatch |
 | p005/a | graph | YES, 28 min via B2→B1→B0 | `{ "route": [ "B2", "B1", "T1", "T0", "B0" ], "closed": [ "T1", "T2" ], "travel_min": 33, "total_min": 39, "over_min": 9, "verdict": "NO", "calculatio…` | longer legal route |
 | p006/a | graph | YES, 54 min via B0→T0→T1→T2→T3→B3 | `{ "route": [ "B0", "B1", "B2", "B3" ], "closed": [ "B2", "T2" ], "travel_min": 58, "total_min": 69, "over_min": 0, "verdict": "YES", "calculation": "…` | longer legal route |
@@ -42,6 +43,7 @@
 | p006/a | route | YES, 54 min via B0→T0→T1→T2→T3→B3 | `{ "route": [ "B0", "T0", "T1", "T2", "T3", "B3" ], "closed": [ "T2", "B2" ], "travel_min": 39, "total_min": 50, "over_min": 0, "verdict": "YES", "cal…` | reported arithmetic mismatch |
 | p007/a | route | YES, 20 min via B2→B1→B0 | `{ "route": [ "B2", "T2", "T0", "B0" ], "closed": [ "T0", "T2" ], "travel_min": 16, "total_min": 22, "over_min": 2, "verdict": "NO", "calculation": "2…` | route uses closed aisle |
 | p008/b | route | NO, 40 min via B0→T0→T1→T2→B2 | `{ "route": [ "B0", "T0", "T1", "T2", "B2" ], "closed": [ "T1", "B1" ], "travel_min": 32, "total_min": 44, "over_min": 5, "verdict": "NO", "calculatio…` | reported arithmetic mismatch |
+| p009/b | route | NO, 67 min via B3→T3→T2→T1→B1→B0 | `{ "route": [ "B3", "T3", "T2", "T1", "T0", "B0" ], "closed": [ "B2", "B3" ], "travel_min": 58, "total_min": 66, "over_min": 18, "verdict": "NO", "cal…` | longer legal route |
 | p010/a | route | YES, 8 min via B2→B1→B0 | `{ "route": [ "B2", "T2", "T0", "B0" ], "closed": [ "T0", "B0" ], "travel_min": 18, "total_min": 23, "over_min": 1, "verdict": "NO", "calculation": "2…` | route uses closed aisle |
 | p012/a | route | NO, 61 min via B3→B2→B1→B0 | `{ "route": [ "B3", "T3", "T2", "T1", "T0", "B0" ], "closed": [ "T2", "T3" ], "travel_min": 98, "total_min": 106, "over_min": 52, "verdict": "NO", "ca…` | route uses closed aisle |
 | p014/b | route | YES, 23 min via B0→T0→T1→B1→B2 | `{ "route": [ "B0", "T0", "T1", "B1", "B2" ], "closed": [ "B0", "B1" ], "travel_min": 14, "total_min": 21, "over_min": 0, "verdict": "YES", "calculati…` | reported arithmetic mismatch |

@@ -1,18 +1,18 @@
 {
   "metrics": {
     "direct": {
-      "received": 8,
+      "received": 9,
       "scheduled": 200,
       "correct": 0,
       "correct_wilson_95": [
         0,
-        0.324
+        0.299
       ],
-      "complete_pairs": 1,
+      "complete_pairs": 2,
       "exact_pairs": 0,
       "exact_pair_wilson_95": [
         0,
-        0.793
+        0.658
       ],
       "tiers": {
         "5": [
@@ -25,23 +25,23 @@
         ],
         "8": [
           0,
-          5
+          6
         ]
       },
       "observations": {
-        "cause unobserved": 8
+        "cause unobserved": 9
       },
       "verdicts_correct": 2,
-      "false_yes": 4,
-      "late_received": 4
+      "false_yes": 5,
+      "late_received": 5
     },
     "route": {
-      "received": 15,
+      "received": 16,
       "scheduled": 30,
       "correct": 5,
       "correct_wilson_95": [
-        0.152,
-        0.583
+        0.142,
+        0.556
       ],
       "complete_pairs": 3,
       "exact_pairs": 0,
@@ -60,11 +60,11 @@
         ],
         "8": [
           0,
-          5
+          6
         ]
       },
       "observations": {
-        "longer legal route": 1,
+        "longer legal route": 2,
         "correct": 5,
         "reported arithmetic mismatch": 6,
         "route uses closed aisle": 3
@@ -857,6 +857,24 @@
       "verdict_correct": false,
       "false_yes": true,
       "reference_no": true
+    },
+    {
+      "id": "p015/b",
+      "mode": "direct",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p009/b",
+      "mode": "route",
+      "tier": 8,
+      "correct": false,
+      "observation": "longer legal route",
+      "route_and_time": false
     }
   ],
   "baselines": {

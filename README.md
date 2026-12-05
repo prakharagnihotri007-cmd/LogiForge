@@ -4,6 +4,8 @@ LogiForge generates paired warehouse maps and checks whether a vision model can 
 
 ## Judge quick start
 
+View Team OutLiers’ [submission deck (PDF)](submission/LogiForge-Team-OutLiers.pdf) or download the [editable PowerPoint](submission/LogiForge-Team-OutLiers.pptx).
+
 Watch the [captioned walkthrough](submission/walkthrough.mp4) or read the [one-page technical note](submission/technical-note.pdf). The walkthrough follows development seed 73 through generation, image validation, two saved Groq responses and exact scoring. It ends with a separate held-out case and the pilot report.
 
 From the repository root, build once, then replay the pilot offline:

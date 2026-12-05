@@ -1,0 +1,2 @@
+# Only for live Claude runs of visual_study_v3.py. Offline replay and tests do not need it.
+anthropic>=2.17,<3

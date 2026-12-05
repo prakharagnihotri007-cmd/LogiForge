@@ -16,7 +16,7 @@ CASES = ("flip", "same-verdict", "harmless")
 TIERS = (5, 6, 8)
 
 
-def generate_scene(seed, tier, case, *, omitted=()):
+def generate_scene(seed, tier, case, *, omitted=(), cost_range=(1, 8)):
     if tier not in TIERS or case not in CASES:
         raise ValueError("Choose a supported junction count and closure case.")
     rng = random.Random(seed)
@@ -56,8 +56,10 @@ def generate_scene(seed, tier, case, *, omitted=()):
 
     for _ in range(64):
         for edge in edges:
-            edge["minutes"] = rng.randint(1,8)
+            edge["minutes"] = rng.randint(*cost_range)
         baseline = solve(scene, None)
+        if baseline.total_min is None:
+            raise ValueError("The omitted aisles disconnect Inspect from the cold room.")
         used = {frozenset(segment) for segment in zip(baseline.route, baseline.route[1:])}
         unused = [e["id"] for e in edges if frozenset(e["ends"]) not in used]
         times = {e["id"]: solve(scene, e["id"]).total_min for e in edges}

@@ -21,6 +21,7 @@ const names = {
   graph: "Text graph",
   guess: "Forced guess",
   "missing-limit": "Missing deadline",
+  scan: "Scan-style image",
 };
 const cases = {
   flip: "Deadline flip",
@@ -242,7 +243,9 @@ function explorer() {
           (a) =>
             "<tr><td><b>" +
             esc(names[a.arm] || a.arm) +
-            "</b><details><summary>Saved response</summary><pre>" +
+            "</b>" +
+            (a.model ? '<div class="tiny">' + esc(a.model) + "</div>" : "") +
+            "<details><summary>Saved response</summary><pre>" +
             esc(a.raw) +
             "</pre></details></td><td>" +
             esc(a.pred?.verdict ?? "—") +
@@ -373,6 +376,14 @@ function results() {
       no >= yes ? "0/" + no : no + "/" + no,
     ],
   );
+  if (s.baselines && Number.isInteger(s.baselines.limit_echo_exact))
+    summary.push([
+      "YES with the printed limit as total",
+      yes + "/" + maps.length,
+      s.baselines.limit_echo_exact + "/" + maps.length,
+      "—",
+      no + "/" + no,
+    ]);
   const table = (head, rows) =>
     '<div class="scroll"><table><thead><tr>' +
     head.map((h) => "<th>" + esc(h) + "</th>").join("") +
@@ -447,7 +458,11 @@ function results() {
         ["Recorded response", "Count"],
         [...observations].sort((a, b) => b[1] - a[1]),
       ) +
-      '<p class="snapshot">The first failed check classifies each reply. The route prompts left verdict wording open, while the strict scorer expected YES or NO. A wording mismatch can occur with a correct route and time.</p></section>';
+      '<p class="snapshot">The first failed check classifies each reply. ' +
+      (dataset === "visual-study-v2"
+        ? "The version 2 route prompts left verdict wording open, while the strict scorer expected YES or NO. A wording mismatch can occur with a correct route and time."
+        : "Version 3 prompts name the YES/NO vocabulary, so a wording mismatch counts as a model error.") +
+      "</p></section>";
   }
   out +=
     '<section class="card wide"><div class="cardtop"><h2>Map index</h2><span class="meta">' +

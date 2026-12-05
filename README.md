@@ -6,7 +6,28 @@ LogiForge generates paired warehouse maps and checks whether a vision model can 
 
 Open [the warehouse explorer](frontend/index.html) from a local checkout. It works offline by opening the HTML file directly. Choose an experiment and a twin to see the public PNG, verified route, timing breakdown and saved responses. Results includes the always-YES, always-NO and majority baselines. Resources opens the [implemented project concept](submission/project-concept.pdf), note, slides and walkthrough.
 
-### Balanced visual study
+### Visual study v3
+
+[Version 3](outputs/visual-study-v3/manifest.json) replaces version 2 as the main study. Version 2 stays frozen below as history, because three faults in its design limit what its scores can show:
+
+- **Deadlines sat on a total.** In version 2, 88 of the 100 on-time maps arrive exactly at the limit, so answering YES with the printed limit as the total scores 88/200 exact. In version 3 limits are drawn around the two totals; the same shortcut scores 12/200.
+- **Route prompts left the verdict open.** Version 2 marked "on time" wrong without asking for YES or NO. Every version 3 prompt that asks for a verdict says `verdict (YES or NO)`, and route answers also report a separate route-and-time score.
+- **Few layouts.** Version 2 tripled eight-junction costs, so every cost was a multiple of 3, and its 100 pairs used three graphs. Version 3 draws costs directly (1–9, 2–14 and 4–29 minutes by tier), removes up to two aisles per seed (26 layouts) and prints bin numbers in the racks of 6- and 8-junction maps as digits that are not travel times.
+
+The study holds 200 maps in 100 seeded pairs with 100 YES and 100 NO answers. Every map gets the direct question. The first 15 pairs (30 maps) also get six diagnostic conditions: route plus calculation, aisle transcription, the graph as text, a forced guess without the image, the image with its limit hidden, and a recoloured, rotated scan-style copy with the direct question. That is 380 requests per model. Each map passes the route enumeration, closure-mark, printed-digit and twin checks before it is saved.
+
+```sh
+python visual_study_v3.py freeze                     # regenerate and verify the frozen inputs
+python visual_study_v3.py run --provider groq        # collect missing replies, resumable
+python visual_study_v3.py run --provider anthropic   # Claude Opus 5.5 by default
+python visual_study_v3.py run --provider openai --model <model-id>
+python visual_study_v3.py run --provider gemini --model <model-id>
+python visual_study_v3.py replay --provider groq     # rescore saved replies offline
+```
+
+Each provider reads its key from the environment or the ignored `.env` file: `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`. Use `--key-name` to choose another variable with the same prefix. Claude runs need the Anthropic SDK (`python -m pip install -r requirements-models.txt`). Replies are saved under `outputs/visual-study-v3/runs/<provider>--<model>/` with the raw response, the extracted text and a digest of the exact request, so `replay` rescoring needs no key. A throttled run stops new requests, saves its partial report and continues from the first missing job when rerun. Claude requests do not use a refusal fallback, so every score belongs to the model named in the run.
+
+### Balanced visual study (v2, historical)
 
 The [frozen study](outputs/visual-study-v2/manifest.json) contains 200 maps from 100 distinct seeds and lots. Each matched pair differs only in its closure. Exactly 100 maps meet their deadline. A seed changes weights and geometry within a tier; the 100 pairs share three underlying graph templates. Eight-junction cases add two-digit costs and rack IDs. Version 2 places a handling-time label below the plan and marks the junction IDs. The historical PNGs retain their original appearance.
 

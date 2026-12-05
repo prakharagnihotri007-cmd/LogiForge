@@ -4,9 +4,14 @@ import json
 import argparse
 from shutil import copy2
 from pathlib import Path
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "outputs"
+sys.path.insert(0, str(ROOT))
+from providers import json_text  # noqa: E402
+
+MODES = ("direct", "route", "graph", "reading", "guess", "missing-limit", "scan")
 
 
 def read(path):
@@ -40,6 +45,49 @@ def map_item(scene, meta, row, png, key, pair, letter, answers):
         png=relative(png),
         answers=answers,
     )
+
+
+def study_bundle(study, title):
+    """One map list for a frozen study, with every saved reply and its scored observation."""
+    reports = list(study.glob("runs/*/report.json"))
+    scores = {p.parent.name: {(r["id"], r["mode"]): r for r in read(p)["rows"]} for p in reports}
+    maps = []
+    for item in read(study / "manifest.json")["items"]:
+        pair, letter = item["id"].split("/")
+        scene = read(study / pair / "scene.json")
+        answers = []
+        for model, rows in scores.items():
+            for mode in MODES:
+                r = rows.get((item["id"], mode))
+                if not r:
+                    continue
+                record = read(study / "runs" / model / f"{pair}-{letter}-{mode}.json")
+                raw = record.get("text")
+                if raw is None:
+                    raw = record["response"]["choices"][0]["message"]["content"]
+                try:
+                    pred = json.loads(json_text(raw or ""))
+                except (ValueError, TypeError):
+                    pred = None
+                answers.append(dict(arm=mode, model=model.replace("--", "/", 1), pred=pred,
+                                    exact=r["correct"], raw=raw, reason=r["observation"]))
+        png = study / pair / f"{letter}.png"
+        maps.append(map_item(scene, item, {**item, "closed_aisle": item["closed"]}, png,
+                             item["id"], pair, letter, answers))
+    return dict(
+        name=title, maps=maps, metrics={},
+        studies={p.parent.name: read(p)["metrics"] for p in reports},
+        verdicts={p.parent.name: direct_verdicts(read(p)) for p in reports},
+        baselines=read(study / "manifest.json").get("baselines"),
+    )
+
+
+def direct_verdicts(report):
+    if "direct_verdicts" in report:
+        return report["direct_verdicts"]
+    direct = report["metrics"]["direct"]
+    return dict(received=direct["received"], correct=direct["verdicts_correct"],
+                false_yes=direct["false_yes"], late_received=direct["late_received"])
 
 
 def bundle():
@@ -127,56 +175,11 @@ def bundle():
                 )
             )
     data["development"] = dict(name="Development fixtures", maps=maps, metrics={})
-    study = OUT / "visual-study-v2"
-    if (study / "manifest.json").exists():
-        maps = []
-        reports = list(study.glob("runs/*/report.json"))
-        scores = {
-            p.parent.name: {(r["id"], r["mode"]): r for r in read(p)["rows"]} for p in reports
-        }
-        for item in read(study / "manifest.json")["items"]:
-            pair, letter = item["id"].split("/")
-            scene = read(study / pair / "scene.json")
-            answers = []
-            for model, rows in scores.items():
-                for mode in ("direct", "route", "graph", "reading", "guess", "missing-limit"):
-                    r = rows.get((item["id"], mode))
-                    if r:
-                        raw = read(study / "runs" / model / f"{pair}-{letter}-{mode}.json")[
-                            "response"
-                        ]["choices"][0]["message"]["content"]
-                        try:
-                            pred = json.loads(raw)
-                        except (ValueError, TypeError):
-                            pred = None
-                        answers.append(
-                            dict(
-                                arm=mode,
-                                pred=pred,
-                                exact=r["correct"],
-                                raw=raw,
-                                reason=r["observation"],
-                            )
-                        )
-            maps.append(
-                map_item(
-                    scene,
-                    item,
-                    {**item, "closed_aisle": item["closed"]},
-                    study / (item["id"] + ".png"),
-                    item["id"],
-                    pair,
-                    letter,
-                    answers,
-                )
-            )
-        data["visual-study-v2"] = dict(
-            name="Balanced visual study",
-            maps=maps,
-            metrics={},
-            studies={p.parent.name: read(p)["metrics"] for p in reports},
-            verdicts={p.parent.name: read(p)["direct_verdicts"] for p in reports},
-        )
+    for folder, title in (("visual-study-v2", "Balanced visual study (v2)"),
+                          ("visual-study-v3", "Visual study v3")):
+        study = OUT / folder
+        if (study / "manifest.json").exists():
+            data[folder] = study_bundle(study, title)
     return data
 
 

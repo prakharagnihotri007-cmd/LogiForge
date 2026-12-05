@@ -88,8 +88,8 @@ def run_prepared(trial, key, send=call_groq, *, condition="image"):
 
 
 def local_key(variable="GROQ_API_KEY"):
-    if not re.fullmatch(r"GROQ_API_KEY(?:_[A-Z0-9_]+)?", variable):
-        raise ValueError("Use a GROQ_API_KEY variable name, optionally with a project suffix.")
+    if not re.fullmatch(r"(?:GROQ|OPENAI|ANTHROPIC|GEMINI)_API_KEY(?:_[A-Z0-9_]+)?", variable):
+        raise ValueError("Use a provider API key variable name, optionally with a project suffix.")
     key = os.environ.get(variable, "").strip()
     env_file = Path(__file__).resolve().with_name(".env")
     if not key and env_file.is_file():
@@ -101,7 +101,7 @@ def local_key(variable="GROQ_API_KEY"):
                     key = key[1:-1].strip()
                 break
     if not key and sys.stdin.isatty():
-        key = getpass.getpass("Paste one Groq API key here (hidden), then press Enter: ").strip()
+        key = getpass.getpass(f"Paste the {variable} value here (hidden), then press Enter: ").strip()
     if not key:
         sys.exit(f"Set {variable} in the LogiForge .env file or use the hidden terminal prompt.")
     return key

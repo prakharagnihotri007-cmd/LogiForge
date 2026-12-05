@@ -8,4 +8,4 @@ COPY fixtures/ ./fixtures/
 COPY --chown=65534:65534 outputs/ ./outputs/
 RUN chmod -R u+w /app/outputs
 USER 65534:65534
-CMD ["python", "evaluate.py", "replay"]
+CMD ["python", "check_all.py"]

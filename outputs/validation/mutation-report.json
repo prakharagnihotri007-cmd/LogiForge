@@ -1,0 +1,86 @@
+{
+  "maps": 200,
+  "reference_replies_accepted": 200,
+  "seconds": 13.5,
+  "mutants": {
+    "closure mark erased": {
+      "group": "image",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "closure mark on the twin's aisle": {
+      "group": "image",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "one printed aisle time changed": {
+      "group": "image",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "printed limit changed": {
+      "group": "image",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "printed unloading time changed": {
+      "group": "image",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "stray ink outside the closure windows": {
+      "group": "image",
+      "applicable": 100,
+      "killed": 100,
+      "equivalent": 0
+    },
+    "solver ignores the closure": {
+      "group": "solver",
+      "applicable": 79,
+      "killed": 79,
+      "equivalent": 121
+    },
+    "deadline uses < instead of <=": {
+      "group": "solver",
+      "applicable": 12,
+      "killed": 12,
+      "equivalent": 188
+    },
+    "total is off by one minute": {
+      "group": "solver",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "handling time left out": {
+      "group": "solver",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "reply with the verdict flipped": {
+      "group": "scorer",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "reply with the total off by one": {
+      "group": "scorer",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    },
+    "reply in other verdict words": {
+      "group": "scorer",
+      "applicable": 200,
+      "killed": 200,
+      "equivalent": 0
+    }
+  },
+  "all_applicable_killed": true
+}

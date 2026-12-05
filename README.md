@@ -12,10 +12,18 @@ Python 3.13 with the pinned packages is enough for generation, validation, tests
 
 ```sh
 python -m pip install -r requirements.txt
+python check_all.py                                  # every check below, about 45 s, writes outputs/validation/
 python -m unittest                                   # every test, no network
 python visual_study_v3.py freeze                     # rebuild and validate the 200 maps
 python visual_study_v3.py replay --provider groq     # rescore the saved Groq replies
 python frontend/export_data.py                       # refresh the explorer snapshot
+```
+
+In Docker, the default command runs the same full check with networking disabled:
+
+```sh
+docker build -t logiforge-judge .
+docker run --rm --network none logiforge-judge
 ```
 
 ### How this answers the challenge
@@ -27,6 +35,28 @@ python frontend/export_data.py                       # refresh the explorer snap
 | Verified answers | NetworkX Dijkstra (`routing.py`) checked by exhaustive route enumeration (`verify.py`); closure mark, printed digits, decoded graph and twin difference checked from pixels (`validate.py`) |
 | Model evaluation | `providers.py` sends the same frozen requests to Groq, OpenAI, Anthropic or Gemini; replies are saved with a request digest and rescored offline |
 | Strengths and weaknesses | Per-condition scores with Wilson intervals, per-tier counts, error labels (closed aisle used, longer route, arithmetic mismatch) and constant-guess baselines |
+
+### Validation evidence
+
+`check_all.py` runs nine steps and writes the full [check log](outputs/validation/check-log.txt) and [timings](outputs/validation/metrics.json): the 46 tests, a rebuild of the 200-map study in a scratch folder (about 8 s, compared with the committed manifest), the mutation check, offline replays of the pilot, the routing comparison, study v2 and every saved v3 run, and a [list of failure cases](outputs/visual-study-v3/runs/groq--qwen--qwen3.8-27b/failure-cases.md) for each run.
+
+The [mutation check](mutation_check.py) breaks one thing at a time on every v3 map and expects the independent checks to notice. A mutant that cannot change the answer on a map (for example ignoring a closure that is not on the shortest route) is counted as equivalent, not as caught. [Current result](outputs/validation/mutation-report.json):
+
+| Mutant | Caught |
+| --- | ---: |
+| Closure X erased / moved to the twin's aisle | 200/200, 200/200 |
+| One printed aisle time, the printed limit or the unloading time changed | 200/200 each |
+| Stray ink in a twin outside the closure windows | 100/100 pairs |
+| Solver ignores the closure | 79/79 (121 equivalent) |
+| Deadline uses `<` instead of `<=` | 12/12 (188 equivalent) |
+| Total off by one minute / handling time left out | 200/200 each |
+| Scorer given a flipped verdict, a total off by one or other verdict words | 200/200 each |
+
+The scorer accepts the verified answer on 200/200 maps.
+
+**Manual fixes.** No scored reply, reference answer or image was edited by hand. Fixes went into code and every output was regenerated: version 3 replaced the three design faults of version 2 described below; a seed whose removed aisles disconnect the map now raises a clear error and the generator tries the next seed; bin labels were enlarged so they compete with aisle numbers; replays hash decoded pixels instead of PNG bytes so they agree across platforms.
+
+**Reused components and model choices.** NetworkX (shortest paths), Pillow (drawing and pixel checks) and the Python standard library; provider HTTP APIs for Groq, OpenAI and Gemini, and the official Anthropic SDK for Claude. The default Groq model, `qwen/qwen3.8-27b`, is the image-input model the team's Groq account offered; it runs at temperature 0 in JSON mode. Claude Opus 5.5 is the default for the Anthropic adapter.
 
 ### Visual study v3
 
@@ -114,7 +144,7 @@ Omit `--reading-sheet reading.png` to get a live assisted decision with the conf
 
 Watch the [narrated, captioned walkthrough](submission/walkthrough.mp4) (about three minutes) or read the [two-page technical note](submission/technical-note.pdf). The walkthrough covers the task, generation, independent validation, real test and replay output, the explorer and the first version 3 results. The note and the [project concept](submission/project-concept.pdf) are printed from the HTML files beside them.
 
-From the repository root, build once, then replay the pilot offline:
+From the repository root, build once, then run every offline check (the default command) or only the tests:
 
 ```sh
 docker build -t logiforge-judge .

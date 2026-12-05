@@ -1,0 +1,146 @@
+== PASS Unit and regression tests (17.5 s)
+$ python.exe -m unittest -v
+test_cannot_route_erased_marker_or_partial_transcription (test_assisted.AssistedRouteTests.test_cannot_route_erased_marker_or_partial_transcription) ... ok
+test_first_saved_reply_is_bound_to_its_input (test_assisted.AssistedRouteTests.test_first_saved_reply_is_bound_to_its_input) ... ok
+test_pixel_geometry_matches_every_open_aisle_across_tiers (test_assisted.AssistedRouteTests.test_pixel_geometry_matches_every_open_aisle_across_tiers) ... ok
+test_two_public_pngs_and_inclusive_deadline (test_assisted.AssistedRouteTests.test_two_public_pngs_and_inclusive_deadline) ... ok
+test_uncollected_comparison_keeps_all_denominators (test_assisted.AssistedRouteTests.test_uncollected_comparison_keeps_all_denominators) ... ok
+test_freeze_balance_and_tampering (test_evaluate.HeldOutTests.test_freeze_balance_and_tampering) ... ok
+test_matched_requests_replay_without_key (test_evaluate.HeldOutTests.test_matched_requests_replay_without_key) ... ok
+test_rejects_a_new_seed_on_a_development_layout (test_evaluate.HeldOutTests.test_rejects_a_new_seed_on_a_development_layout) ... ok
+test_unreturned_items_stay_in_denominator (test_evaluate.HeldOutTests.test_unreturned_items_stay_in_denominator) ... ok
+test_raster_validation_and_blind_exports (test_generate.GeneratorTests.test_raster_validation_and_blind_exports) ... ok
+test_seeded_cases_and_reference_paths (test_generate.GeneratorTests.test_seeded_cases_and_reference_paths) ... ok
+test_only_public_inputs_sent_and_response_saved_before_scoring (test_groq_trial.GroqTrialTests.test_only_public_inputs_sent_and_response_saved_before_scoring) ... ok
+test_pair_adds_only_the_new_map_then_replays_without_key (test_groq_trial.GroqTrialTests.test_pair_adds_only_the_new_map_then_replays_without_key) ... ok
+test_rate_limit_records_one_failed_attempt (test_groq_trial.GroqTrialTests.test_rate_limit_records_one_failed_attempt) ... ok
+test_same_verdict_control_reuses_received_map_after_interruption (test_groq_trial.GroqTrialTests.test_same_verdict_control_reuses_received_map_after_interruption) ... ok
+test_cost_label_shifted_onto_lane (test_render.FloorPlanTests.test_cost_label_shifted_onto_lane) ... ok
+test_erased_x (test_render.FloorPlanTests.test_erased_x) ... ok
+test_extra_x (test_render.FloorPlanTests.test_extra_x) ... ok
+test_marker_with_a_missing_diagonal (test_render.FloorPlanTests.test_marker_with_a_missing_diagonal) ... ok
+test_two_clean_exports_match_and_have_verified_decisions (test_render.FloorPlanTests.test_two_clean_exports_match_and_have_verified_decisions) ... ok
+test_unrelated_pixel_change (test_render.FloorPlanTests.test_unrelated_pixel_change) ... ok
+test_x_on_wrong_aisle (test_render.FloorPlanTests.test_x_on_wrong_aisle) ... ok
+test_balanced_study_and_missing_evidence_contract (test_review.ReviewRegressions.test_balanced_study_and_missing_evidence_contract) ... ok
+test_erasing_a_printed_cost_fails_raster_verification (test_review.ReviewRegressions.test_erasing_a_printed_cost_fails_raster_verification) ... ok
+test_recompressed_reading_sheet_replays_same_model_response (test_review.ReviewRegressions.test_recompressed_reading_sheet_replays_same_model_response) ... ok
+test_same_pixels_different_compression_preserves_archived_hash (test_review.ReviewRegressions.test_same_pixels_different_compression_preserves_archived_hash) ... ok
+test_timeout_keeps_scheduled_denominators (test_review.ReviewRegressions.test_timeout_keeps_scheduled_denominators) ... ok
+test_closed_aisle_in_witness_is_rejected_even_with_correct_numbers (test_routing.WarehouseFixtureTests.test_closed_aisle_in_witness_is_rejected_even_with_correct_numbers) ... ok
+test_exact_limit_and_strict_comparison_defect (test_routing.WarehouseFixtureTests.test_exact_limit_and_strict_comparison_defect) ... ok
+test_fewer_edges_can_be_slower (test_routing.WarehouseFixtureTests.test_fewer_edges_can_be_slower) ... ok
+test_pencil_pair (test_routing.WarehouseFixtureTests.test_pencil_pair) ... ok
+test_unknown_closure_is_rejected (test_routing.WarehouseFixtureTests.test_unknown_closure_is_rejected) ... ok
+test_unreachable_goal (test_routing.WarehouseFixtureTests.test_unreachable_goal) ... ok
+test_prepare_and_replay_one_blind_item (test_trial.TrialTests.test_prepare_and_replay_one_blind_item) ... ok
+test_scorer_contract (test_trial.TrialTests.test_scorer_contract) ... ok
+test_anthropic_request_and_refusal (test_visual_study_v3.Providers.test_anthropic_request_and_refusal) ... ok
+test_chat_completion_payload_and_reply (test_visual_study_v3.Providers.test_chat_completion_payload_and_reply) ... ok
+test_gemini_skips_thought_parts (test_visual_study_v3.Providers.test_gemini_skips_thought_parts) ... ok
+test_one_code_fence_is_removed_for_every_provider (test_visual_study_v3.Providers.test_one_code_fence_is_removed_for_every_provider) ... ok
+test_tampered_reply_fails_replay (test_visual_study_v3.Runner.test_tampered_reply_fails_replay) ... ok
+test_throttle_pauses_then_resumes_and_replays (test_visual_study_v3.Runner.test_throttle_pauses_then_resumes_and_replays) ... ok
+test_route_credit_is_separate_from_verdict_wording (test_visual_study_v3.Scoring.test_route_credit_is_separate_from_verdict_wording) ... ok
+test_balance_margins_and_layout_variety (test_visual_study_v3.StudyDesign.test_balance_margins_and_layout_variety) ... ok
+test_freeze_is_reproducible (test_visual_study_v3.StudyDesign.test_freeze_is_reproducible) ... ok
+test_prompts_name_the_verdict_vocabulary (test_visual_study_v3.StudyDesign.test_prompts_name_the_verdict_vocabulary) ... ok
+test_schedule_covers_the_panel_and_every_map (test_visual_study_v3.StudyDesign.test_schedule_covers_the_panel_and_every_map) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 16.796s
+
+OK
+
+== PASS Rebuild and validate the 200-map v3 study (8.0 s)
+$ python.exe visual_study_v3.py freeze --out <scratch>\visual-study-v3
+Frozen 200 images, 380 jobs per model.
+{"scheduled": 200, "always_yes": 100, "always_no": 100, "majority": 100, "limit_echo_exact": 12, "distinct_layouts": 26}
+
+== PASS Rebuilt study is identical to the committed one (0.1 s)
+$ python.exe -c import json, sys; read = lambda p: json.loads(open(p, 'rb').read()); sys.exit(read(r'<scratch>\visual-study-v3\manifest.json') != read('outputs/visual-study-v3/manifest.json'))
+
+
+== PASS Mutation check over all v3 maps (13.9 s)
+$ python.exe mutation_check.py
+200 maps, reference replies accepted 200/200, 13.5 s
+  image   closure mark erased                       killed 200/200
+  image   closure mark on the twin's aisle          killed 200/200
+  image   one printed aisle time changed            killed 200/200
+  image   printed limit changed                     killed 200/200
+  image   printed unloading time changed            killed 200/200
+  image   stray ink outside the closure windows     killed 100/100
+  solver  solver ignores the closure                killed 79/79, 121 equivalent
+  solver  deadline uses < instead of <=             killed 12/12, 188 equivalent
+  solver  total is off by one minute                killed 200/200
+  solver  handling time left out                    killed 200/200
+  scorer  reply with the verdict flipped            killed 200/200
+  scorer  reply with the total off by one           killed 200/200
+  scorer  reply in other verdict words              killed 200/200
+
+== PASS Replay the original pilot (0.8 s)
+$ python.exe evaluate.py replay
+{
+  "image": {
+    "scheduled_images": 8,
+    "scheduled_pairs": 4,
+    "received": 8,
+    "valid": 8,
+    "exact_images": 2,
+    "verdicts_correct": 5,
+    "exact_pairs": 0,
+    "false_yes": 2,
+    "reference_no": 4
+  },
+  "no-image": {
+    "scheduled_images": 8,
+    "scheduled_pairs": 4,
+    "received": 8,
+    "valid": 7,
+    "exact_images": 0,
+    "verdicts_correct": 0,
+    "exact_pairs": 0,
+    "false_yes": 0,
+    "reference_no": 4
+  }
+}
+
+== PASS Replay the routing comparison (0.9 s)
+$ python.exe compare_routing.py replay
+{
+  "direct": {
+    "scheduled_images": 8,
+    "scheduled_pairs": 4,
+    "received": 8,
+    "valid": 8,
+    "exact_images": 0,
+    "verdicts_correct": 4,
+    "exact_pairs": 0,
+    "false_yes": 4,
+    "reference_no": 6
+  },
+  "assisted": {
+    "scheduled_images": 8,
+    "scheduled_pairs": 4,
+    "received": 8,
+    "valid": 8,
+    "exact_images": 8,
+    "verdicts_correct": 8,
+    "exact_pairs": 4,
+    "false_yes": 0,
+    "reference_no": 6
+  }
+}
+
+== PASS Replay visual study v2 (0.6 s)
+$ python.exe visual_study.py replay
+{"direct": [0, 19, 200], "route": [0, 6, 6], "reading": [6, 6, 6], "graph": [0, 6, 6], "guess": [4, 6, 6], "missing-limit": [6, 6, 6]}
+
+== PASS Replay v3 run groq--qwen--qwen3.8-27b (0.8 s)
+$ python.exe visual_study_v3.py replay --provider groq --model qwen/qwen3.8-27b
+{"direct": [0, 8, 200], "route": [5, 15, 30], "reading": [7, 7, 30], "graph": [7, 12, 30], "guess": [8, 16, 30], "missing-limit": [11, 11, 30], "scan": [0, 8, 30]}
+
+== PASS Failure cases of groq--qwen--qwen3.8-27b (0.5 s)
+$ python.exe failure_cases.py outputs\visual-study-v3\runs\groq--qwen--qwen3.8-27b
+39 failure cases written to outputs\visual-study-v3\runs\groq--qwen--qwen3.8-27b\failure-cases.md
+

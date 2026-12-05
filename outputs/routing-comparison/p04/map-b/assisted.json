@@ -1,0 +1,36 @@
+{
+  "request_sha256": "48746963a36528e263e7f9b45d330c7bda7e2d45f8e24332cee8cfb01aa2908d",
+  "response": {
+    "id": "chatcmpl-bf4b9b0e-f24f-45b3-aed8-1eda8bd61cc8",
+    "object": "chat.completion",
+    "created": 1796473959,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"minutes\": [2, 7, 5, 2, 8, 7, 3],\n  \"unload\": 7,\n  \"inspect\": 3,\n  \"limit\": 32\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.147516795,
+      "prompt_tokens": 1105,
+      "prompt_time": 0.103320481,
+      "completion_tokens": 59,
+      "completion_time": 0.10987112,
+      "total_tokens": 1164,
+      "total_time": 0.213191601
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_2510d2d224",
+    "x_groq": {
+      "id": "req_01m9332cdaeb7s5vkmrad9p735",
+      "seed": 2056041066
+    },
+    "service_tier": "on_demand"
+  }
+}

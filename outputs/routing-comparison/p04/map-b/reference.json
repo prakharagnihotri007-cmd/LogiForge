@@ -1,0 +1,17 @@
+{
+  "purpose": "routing comparison evaluation",
+  "image_sha256": "af8f6ba63e45d1c325618635de4e5f7e5d71f9ad57129e91e5559526ca5b7654",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "reference": {
+    "verdict": "NO",
+    "total_min": 34
+  },
+  "route": [
+    "B3",
+    "B2",
+    "T2",
+    "T1",
+    "B1",
+    "B0"
+  ]
+}

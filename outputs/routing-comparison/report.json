@@ -1,0 +1,193 @@
+{
+  "metrics": {
+    "direct": {
+      "scheduled_images": 8,
+      "scheduled_pairs": 4,
+      "received": 8,
+      "valid": 8,
+      "exact_images": 0,
+      "verdicts_correct": 4,
+      "exact_pairs": 0,
+      "false_yes": 4,
+      "reference_no": 6
+    },
+    "assisted": {
+      "scheduled_images": 8,
+      "scheduled_pairs": 4,
+      "received": 8,
+      "valid": 8,
+      "exact_images": 8,
+      "verdicts_correct": 8,
+      "exact_pairs": 4,
+      "false_yes": 0,
+      "reference_no": 6
+    }
+  },
+  "readings": {
+    "direct": {
+      "p01/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 33
+        },
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p03/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 21
+        },
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      },
+      "p02/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 16
+        },
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p01/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 33
+        },
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      },
+      "p04/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 32
+        },
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      },
+      "p02/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 17
+        },
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p03/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 22
+        },
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p04/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 32
+        },
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      }
+    },
+    "assisted": {
+      "p01/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 39
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p03/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 27
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p03/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 23
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p01/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 21
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p02/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 19
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p02/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 15
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p04/map-a": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 34
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p04/map-b": {
+        "reply_status": "valid",
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 34
+        },
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      }
+    }
+  },
+  "manifest_sha256": "84d6db79df7bf86fda609879cd676af05ef4d088e9d3607ecebaf4d89dbe38d7"
+}

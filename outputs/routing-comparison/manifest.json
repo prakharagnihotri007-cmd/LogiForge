@@ -1,0 +1,138 @@
+{
+  "items": [
+    {
+      "id": "p01/map-a",
+      "pair": "p01",
+      "sha256": "ccc64fa5adeb64085fa940074fa3261cecc512af6dfc8ce9adab331c76c8f2f7",
+      "verdict": "YES",
+      "total_min": 21
+    },
+    {
+      "id": "p01/map-b",
+      "pair": "p01",
+      "sha256": "b6710abcd547c0659680837012f9239dd58a9f0fdf0ea8c9eadecd19ba3f8922",
+      "verdict": "NO",
+      "total_min": 39
+    },
+    {
+      "id": "p02/map-a",
+      "pair": "p02",
+      "sha256": "7193d7858698eecac1dddec9c82dc7888c5099da800296220a6612e666b7df90",
+      "verdict": "YES",
+      "total_min": 15
+    },
+    {
+      "id": "p02/map-b",
+      "pair": "p02",
+      "sha256": "36a5307c7fa8c8183c6250e2fa50d54a073c515b5c6dab2d5631ea5eb7e66798",
+      "verdict": "NO",
+      "total_min": 19
+    },
+    {
+      "id": "p03/map-a",
+      "pair": "p03",
+      "sha256": "bd6fa679585b8d399bc3c537ec4ebce5fb6e8ef5e7f962d9ec9eec500a03c6c7",
+      "verdict": "NO",
+      "total_min": 27
+    },
+    {
+      "id": "p03/map-b",
+      "pair": "p03",
+      "sha256": "08812660253f86965138e817a0fcfc8a6678e716bda042cdbc7d9eb3081dd246",
+      "verdict": "NO",
+      "total_min": 23
+    },
+    {
+      "id": "p04/map-a",
+      "pair": "p04",
+      "sha256": "f07817e2642887e2cafc44dc78c5f5acc2a3359796ac638e4806b82a612636a5",
+      "verdict": "NO",
+      "total_min": 34
+    },
+    {
+      "id": "p04/map-b",
+      "pair": "p04",
+      "sha256": "af8f6ba63e45d1c325618635de4e5f7e5d71f9ad57129e91e5559526ca5b7654",
+      "verdict": "NO",
+      "total_min": 34
+    }
+  ],
+  "schedule": [
+    [
+      "p01/map-a",
+      "direct"
+    ],
+    [
+      "p01/map-b",
+      "assisted"
+    ],
+    [
+      "p03/map-b",
+      "direct"
+    ],
+    [
+      "p02/map-a",
+      "direct"
+    ],
+    [
+      "p03/map-a",
+      "assisted"
+    ],
+    [
+      "p03/map-b",
+      "assisted"
+    ],
+    [
+      "p01/map-a",
+      "assisted"
+    ],
+    [
+      "p02/map-b",
+      "assisted"
+    ],
+    [
+      "p02/map-a",
+      "assisted"
+    ],
+    [
+      "p01/map-b",
+      "direct"
+    ],
+    [
+      "p04/map-a",
+      "assisted"
+    ],
+    [
+      "p04/map-b",
+      "direct"
+    ],
+    [
+      "p02/map-b",
+      "direct"
+    ],
+    [
+      "p03/map-a",
+      "direct"
+    ],
+    [
+      "p04/map-a",
+      "direct"
+    ],
+    [
+      "p04/map-b",
+      "assisted"
+    ]
+  ],
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "prompts": {
+    "direct": "Use the warehouse map to find the minimum total minutes from the start of unloading until the pallet enters the cold room. Travel starts at Inspect. Aisles are bidirectional. Follow only open aisles and include unloading and inspection once each. Does the total meet the displayed limit? Equality qualifies. Return only a JSON object with two fields: verdict and total_min. Use YES or NO and a nonnegative integer for a reachable destination. If no route exists, use UNREACHABLE and null.\n",
+    "assisted": "Transcribe the numeric labels on this warehouse map reading sheet. For each lettered box copy the printed travel minutes, in alphabetical order. Read unloading, inspection and limit from the footer. Return exactly one JSON object with keys \"minutes\" (list of integers), \"unload\", \"inspect\", and \"limit\" (integers)."
+  }
+}

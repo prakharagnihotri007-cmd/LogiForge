@@ -6,6 +6,31 @@ LogiForge generates paired warehouse maps and checks whether a vision model can 
 
 View Team OutLiers’ [submission deck (PDF)](submission/LogiForge-Team-OutLiers.pdf) or download the [editable PowerPoint](submission/LogiForge-Team-OutLiers.pptx).
 
+### Matched routing comparison
+
+On eight fresh maps, the assisted reader returned the correct deadline verdict **and** exact time on **8/8**. Direct answers from the same Groq model got **0/8** exact. Both methods received one call per map at temperature zero. The assisted method locates junctions and the closed aisle in the public PNG, gives Groq enlarged crops of the open-aisle numbers and the handling-time footer, then runs shortest-path routing on those readings. The inference command accepts only a PNG.
+
+| Metric | Direct Groq | Assisted Groq + routing |
+| --- | ---: | ---: |
+| Correct verdict | 4/8 | 8/8 |
+| Correct verdict and minutes | 0/8 | 8/8 |
+| Both maps in a pair exact | 0/4 | 4/4 |
+| False YES on late trips | 4/6 | 0/6 |
+| Total provider-reported tokens | 15,496 | 9,324 |
+
+The [frozen schedule and maps](outputs/routing-comparison/manifest.json) cover four eight-junction layouts checked for structural overlap with development, the original pilot and one another. Both arms answered all eight maps. Six trips were late, so an always-NO guess would get 6/8 verdicts. The [report and individual responses](outputs/routing-comparison) include every scored item. The image reader assumes the native LogiForge resolution, palette, straight aisles and two fixed end bays. Its performance on scans, other renderers or a different model is unknown.
+
+Replay the comparison after building the judge image, or inspect what the model sees locally:
+
+```sh
+docker run --rm --network none logiforge-judge python compare_routing.py replay
+python assisted.py outputs/routing-comparison/p01/map-a/public/map.png --reading-sheet reading.png
+```
+
+Omit `--reading-sheet reading.png` to get a live assisted decision with the configured Groq key. `python compare_routing.py run --out <new-folder>` repeats both arms on the published maps and resumes missing responses if interrupted. Use fresh layouts for a future held-out claim.
+
+### Original pilot and walkthrough
+
 Watch the [captioned walkthrough](submission/walkthrough.mp4) or read the [one-page technical note](submission/technical-note.pdf). The walkthrough follows development seed 73 through generation, image validation, two saved Groq responses and exact scoring. It ends with a separate held-out case and the pilot report.
 
 From the repository root, build once, then replay the pilot offline:

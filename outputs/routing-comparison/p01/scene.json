@@ -1,0 +1,162 @@
+{
+  "generator_version": 1,
+  "seed": 9131,
+  "tier": 8,
+  "case": "flip",
+  "split": "routing comparison",
+  "scene": {
+    "lot": "L195",
+    "start": "B0",
+    "goal": "B3",
+    "unload_min": 7,
+    "inspect_min": 2,
+    "allowance_min": 34,
+    "nodes": [
+      "B0",
+      "T0",
+      "B1",
+      "T1",
+      "B2",
+      "T2",
+      "B3",
+      "T3"
+    ],
+    "aisles": [
+      {
+        "id": "B0-B1",
+        "ends": [
+          "B0",
+          "B1"
+        ],
+        "minutes": 6
+      },
+      {
+        "id": "B1-T1",
+        "ends": [
+          "B1",
+          "T1"
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "T0-T1",
+        "ends": [
+          "T0",
+          "T1"
+        ],
+        "minutes": 4
+      },
+      {
+        "id": "B1-B2",
+        "ends": [
+          "B1",
+          "B2"
+        ],
+        "minutes": 5
+      },
+      {
+        "id": "B2-T2",
+        "ends": [
+          "B2",
+          "T2"
+        ],
+        "minutes": 7
+      },
+      {
+        "id": "T1-T2",
+        "ends": [
+          "T1",
+          "T2"
+        ],
+        "minutes": 7
+      },
+      {
+        "id": "B2-B3",
+        "ends": [
+          "B2",
+          "B3"
+        ],
+        "minutes": 1
+      },
+      {
+        "id": "B3-T3",
+        "ends": [
+          "B3",
+          "T3"
+        ],
+        "minutes": 8
+      },
+      {
+        "id": "T2-T3",
+        "ends": [
+          "T2",
+          "T3"
+        ],
+        "minutes": 7
+      }
+    ],
+    "floor_plan": {
+      "nodes": {
+        "B0": [
+          105,
+          377
+        ],
+        "T0": [
+          105,
+          192
+        ],
+        "B1": [
+          326,
+          377
+        ],
+        "T1": [
+          326,
+          192
+        ],
+        "B2": [
+          532,
+          377
+        ],
+        "T2": [
+          532,
+          192
+        ],
+        "B3": [
+          732,
+          377
+        ],
+        "T3": [
+          732,
+          192
+        ]
+      },
+      "racks": [
+        [
+          153,
+          239,
+          278,
+          330
+        ],
+        [
+          374,
+          239,
+          484,
+          330
+        ],
+        [
+          580,
+          239,
+          684,
+          330
+        ]
+      ]
+    },
+    "closures": [
+      "T2-T3",
+      "B2-B3"
+    ]
+  },
+  "omitted_aisles": [
+    "B0-T0"
+  ]
+}

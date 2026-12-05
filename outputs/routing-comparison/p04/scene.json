@@ -1,0 +1,155 @@
+{
+  "generator_version": 1,
+  "seed": 9134,
+  "tier": 8,
+  "case": "harmless",
+  "split": "routing comparison",
+  "scene": {
+    "lot": "L391",
+    "start": "B3",
+    "goal": "B0",
+    "unload_min": 7,
+    "inspect_min": 3,
+    "allowance_min": 32,
+    "nodes": [
+      "B0",
+      "T0",
+      "B1",
+      "T1",
+      "B2",
+      "T2",
+      "B3",
+      "T3"
+    ],
+    "aisles": [
+      {
+        "id": "B0-B1",
+        "ends": [
+          "B0",
+          "B1"
+        ],
+        "minutes": 7
+      },
+      {
+        "id": "B1-T1",
+        "ends": [
+          "B1",
+          "T1"
+        ],
+        "minutes": 5
+      },
+      {
+        "id": "T0-T1",
+        "ends": [
+          "T0",
+          "T1"
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "B2-T2",
+        "ends": [
+          "B2",
+          "T2"
+        ],
+        "minutes": 2
+      },
+      {
+        "id": "T1-T2",
+        "ends": [
+          "T1",
+          "T2"
+        ],
+        "minutes": 7
+      },
+      {
+        "id": "B2-B3",
+        "ends": [
+          "B2",
+          "B3"
+        ],
+        "minutes": 3
+      },
+      {
+        "id": "B3-T3",
+        "ends": [
+          "B3",
+          "T3"
+        ],
+        "minutes": 8
+      },
+      {
+        "id": "T2-T3",
+        "ends": [
+          "T2",
+          "T3"
+        ],
+        "minutes": 8
+      }
+    ],
+    "floor_plan": {
+      "nodes": {
+        "B0": [
+          124,
+          377
+        ],
+        "T0": [
+          124,
+          184
+        ],
+        "B1": [
+          333,
+          377
+        ],
+        "T1": [
+          333,
+          184
+        ],
+        "B2": [
+          513,
+          377
+        ],
+        "T2": [
+          513,
+          184
+        ],
+        "B3": [
+          735,
+          377
+        ],
+        "T3": [
+          735,
+          184
+        ]
+      },
+      "racks": [
+        [
+          172,
+          231,
+          285,
+          330
+        ],
+        [
+          381,
+          231,
+          465,
+          330
+        ],
+        [
+          561,
+          231,
+          687,
+          330
+        ]
+      ]
+    },
+    "closures": [
+      "B3-T3",
+      "T2-T3"
+    ]
+  },
+  "omitted_aisles": [
+    "B0-T0",
+    "B1-B2"
+  ]
+}

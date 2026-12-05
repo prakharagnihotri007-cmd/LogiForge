@@ -1,0 +1,19 @@
+{
+  "purpose": "held-out evaluation",
+  "condition": "image",
+  "started_utc": "2026-12-05T12:01:44.280156+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "ed5167d6d942ab7b86b6de9d63b12390d74ed5d94eaa7104582208eeaa7c20cc",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "http_error",
+  "http_status": 429,
+  "retry_after": "19",
+  "finished_utc": "2026-12-05T12:01:44.732830+00:00"
+}

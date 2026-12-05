@@ -1,0 +1,40 @@
+{
+  "purpose": "held-out evaluation",
+  "condition": "no-image",
+  "started_utc": "2026-12-05T12:01:24.515285+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "b4ea7069924cdd36a2a61bd5668128e13a7abefdff3e8d27ba963b5bfeab945d",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "received",
+  "returned_model": "qwen/qwen3.8-27b",
+  "response_id": "chatcmpl-a886fa58-f00f-43a8-a0f4-76e3d3c9608a",
+  "usage": {
+    "queue_time": 0.062567651,
+    "prompt_tokens": 115,
+    "prompt_time": 0.003798427,
+    "completion_tokens": 23,
+    "completion_time": 0.063032934,
+    "total_tokens": 138,
+    "total_time": 0.066831361
+  },
+  "finish_reason": "stop",
+  "reply_sha256": "ef8a67d1877e7a2bf84962c59f216025fe19233ee528a34bd4d63225f6886f1d",
+  "score": {
+    "reply_status": "valid",
+    "prediction": {
+      "verdict": "UNREACHABLE",
+      "total_min": null
+    },
+    "verdict_correct": false,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "finished_utc": "2026-12-05T12:01:24.966070+00:00"
+}

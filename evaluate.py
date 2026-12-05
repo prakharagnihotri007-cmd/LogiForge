@@ -3,7 +3,7 @@
 import argparse
 import json
 import random
-from itertools import combinations
+import time
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 
@@ -95,6 +95,17 @@ def evaluate(root, *, live=False, submit=run_prepared, get_key=local_key):
             if key is None:
                 key = get_key()
             folder, attempt = submit(trial, key, condition=condition)
+            for _ in range(2):
+                if attempt.get("http_status") != 429:
+                    break
+                try:
+                    delay = float(attempt.get("retry_after") or 5)
+                except ValueError:
+                    break
+                if not 0 <= delay <= 55:
+                    break
+                time.sleep(delay + 1)
+                folder, attempt = submit(trial, key, condition=condition)
             if attempt["status"] != "received":
                 error = {"item": item, "condition": condition, "record": str(folder.relative_to(root)),
                          "status": attempt["status"], "http_status": attempt.get("http_status"),

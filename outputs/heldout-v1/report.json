@@ -1,0 +1,292 @@
+{
+  "metrics": {
+    "image": {
+      "scheduled_images": 8,
+      "scheduled_pairs": 4,
+      "received": 8,
+      "valid": 8,
+      "exact_images": 2,
+      "verdicts_correct": 5,
+      "exact_pairs": 0,
+      "false_yes": 2,
+      "reference_no": 4
+    },
+    "no-image": {
+      "scheduled_images": 8,
+      "scheduled_pairs": 4,
+      "received": 8,
+      "valid": 7,
+      "exact_images": 0,
+      "verdicts_correct": 0,
+      "exact_pairs": 0,
+      "false_yes": 0,
+      "reference_no": 4
+    }
+  },
+  "always_yes": {
+    "verdicts_correct": 4,
+    "scheduled_images": 8,
+    "false_yes": 4,
+    "reference_no": 4
+  },
+  "manifest_sha256": "d129b6533e188596954d82f14b3bf7eee11cb4437830677baac771bd94b91a8e",
+  "readings": {
+    "image": {
+      "p02/map-b": {
+        "run": "20261205T115952Z-9acybicv",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 16
+        },
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 25
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p01/map-b": {
+        "run": "20261205T115955Z-h2bkrzx4",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 27
+        },
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 24
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      },
+      "p03/map-a": {
+        "run": "20261205T120017Z-03gnkzpo",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 32
+        },
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 32
+        },
+        "reply_status": "valid",
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p01/map-a": {
+        "run": "20261205T120038Z-prfh_wrk",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 16
+        },
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 19
+        },
+        "reply_status": "valid",
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p04/map-b": {
+        "run": "20261205T120059Z-72i0gz4m",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 17
+        },
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 14
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": true
+      },
+      "p02/map-a": {
+        "run": "20261205T120121Z-6qec7icn",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 25
+        },
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 25
+        },
+        "reply_status": "valid",
+        "verdict_correct": true,
+        "exact_correct": true,
+        "false_assurance": false
+      },
+      "p04/map-a": {
+        "run": "20261205T120143Z-ugy_xvjr",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 17
+        },
+        "prediction": {
+          "verdict": "NO",
+          "total_min": 15
+        },
+        "reply_status": "valid",
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p03/map-b": {
+        "run": "20261205T120204Z-dnkksobd",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 23
+        },
+        "prediction": {
+          "verdict": "YES",
+          "total_min": 29
+        },
+        "reply_status": "valid",
+        "verdict_correct": true,
+        "exact_correct": false,
+        "false_assurance": false
+      }
+    },
+    "no-image": {
+      "p01/map-b": {
+        "run": "20261205T115951Z-02_5wjkx",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 27
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p03/map-b": {
+        "run": "20261205T115951Z-128feqq2",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 23
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p02/map-a": {
+        "run": "20261205T115953Z-khehfidv",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 25
+        },
+        "prediction": null,
+        "reply_status": "invalid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p03/map-a": {
+        "run": "20261205T115953Z-wo4akedz",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 32
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p01/map-a": {
+        "run": "20261205T115954Z-2c9okda1",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 16
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p04/map-a": {
+        "run": "20261205T115954Z-uq1wgop3",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 17
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p04/map-b": {
+        "run": "20261205T120013Z-2plo26j4",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "NO",
+          "total_min": 17
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      },
+      "p02/map-b": {
+        "run": "20261205T120124Z-z9btgg82",
+        "returned_model": "qwen/qwen3.8-27b",
+        "reference": {
+          "verdict": "YES",
+          "total_min": 16
+        },
+        "prediction": {
+          "verdict": "UNREACHABLE",
+          "total_min": null
+        },
+        "reply_status": "valid",
+        "verdict_correct": false,
+        "exact_correct": false,
+        "false_assurance": false
+      }
+    }
+  }
+}

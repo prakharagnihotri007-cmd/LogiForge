@@ -1,5 +1,20 @@
 # LogiForge
 
+## Held-out pilot
+
+| Groq condition | Valid responses | Correct verdict | Correct verdict and minutes | Fully correct pairs | False YES on late trips |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| With map | 8/8 | 5/8 | 2/8 | 0/4 | 2/4 |
+| Without map | 7/8 | 0/8 | 0/8 | 0/4 | 0/4 |
+
+Both conditions returned eight replies. With no map, seven replies said UNREACHABLE and one was invalid. All eight routes were reachable. On [lot L685, map B](outputs/heldout-v1/p01/map-b/public/map.png), the fastest trip took 27 minutes under a 25-minute allowance. Groq answered YES and 24 minutes. The raw replies and reference route are stored beside the image. These are descriptive results from four synthetic pairs on one model.
+
+Run `python evaluate.py replay` to reproduce the matched Groq evaluation offline. The [pilot results](outputs/heldout-v1/report.json) include per-map responses, denominators, exact-pair scores and false assurances. `python evaluate.py freeze` regenerates and verifies the inputs against the frozen manifest. `python evaluate.py run` collects missing responses with the configured key and reuses received answers. Run one live evaluator at a time.
+
+The pilot contains four pairs on four base graphs that differ from every development template and from one another, checked by graph isomorphism before calls. The two verdict-changing pairs, one YES/YES detour and one NO/NO harmless closure yield four YES and four NO images. The manifest fixes the item hashes, prompt, model settings and shuffled order of all 16 requests. Each item appears once with its PNG and once with the same question alone in a fresh context. A no-image request contains no map, scene, filenames or answer metadata.
+
+All scheduled items count in accuracy; a missing or invalid reply earns zero. Pair credit requires both verdicts and both times. An always-YES guess gets 4/8 verdicts. The text-only inputs contain no case-specific evidence. Their scores measure what the prompt alone elicits on these items. The published pilot is available for replay; use new reserved topologies for future unseen evaluation after tuning.
+
 Generate and evaluate a new warehouse development pair from the project folder:
 
 ```powershell

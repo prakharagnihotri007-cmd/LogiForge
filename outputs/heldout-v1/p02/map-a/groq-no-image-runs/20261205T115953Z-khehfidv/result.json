@@ -1,0 +1,37 @@
+{
+  "purpose": "held-out evaluation",
+  "condition": "no-image",
+  "started_utc": "2026-12-05T11:59:53.191467+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "8a0f0b26a547801dfaabe46d2c763b9daa4c1efa7796e0a500498f02a278d275",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "received",
+  "returned_model": "qwen/qwen3.8-27b",
+  "response_id": "chatcmpl-87293f91-d529-494b-aef5-55ccf102c11b",
+  "usage": {
+    "queue_time": 0.156125572,
+    "prompt_tokens": 115,
+    "prompt_time": 0.008221863,
+    "completion_tokens": 22,
+    "completion_time": 0.04192034,
+    "total_tokens": 137,
+    "total_time": 0.050142203
+  },
+  "finish_reason": "stop",
+  "reply_sha256": "06cd06966ae3ac0a639db7c0dce68092bcf244abb83d9934bd3d57a72541a385",
+  "score": {
+    "reply_status": "invalid",
+    "prediction": null,
+    "verdict_correct": false,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "finished_utc": "2026-12-05T11:59:53.729793+00:00"
+}

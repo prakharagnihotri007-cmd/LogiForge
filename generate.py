@@ -16,7 +16,7 @@ CASES = ("flip", "same-verdict", "harmless")
 TIERS = (5, 6, 8)
 
 
-def generate_scene(seed, tier, case):
+def generate_scene(seed, tier, case, *, omitted=()):
     if tier not in TIERS or case not in CASES:
         raise ValueError("Choose a supported junction count and closure case.")
     rng = random.Random(seed)
@@ -44,6 +44,9 @@ def generate_scene(seed, tier, case):
         if i:
             previous = 0 if tier == 5 else i-1
             connect(f"T{previous}", f"T{i}")
+    if set(omitted) - {edge["id"] for edge in edges}:
+        raise ValueError("Unknown aisle in topology specification.")
+    edges = [edge for edge in edges if edge["id"] not in omitted]
     racks = [[a+48, top+47, b-48, bottom-47] for a,b in zip(xs, xs[1:])]
     start, goal = rng.sample(["B0", f"B{columns-1}"], 2)
     scene = {"lot": f"L{rng.randrange(100, 1000)}", "start": start, "goal": goal,
@@ -62,7 +65,8 @@ def generate_scene(seed, tier, case):
             # Both closures leave the very same certified fastest path available.
             candidates = list(combinations(unused, 2))
         else:
-            candidates = [(a,b) for a,b in combinations(times, 2) if times[a] != times[b]]
+            reachable = [edge for edge, minutes in times.items() if minutes is not None]
+            candidates = [(a,b) for a,b in combinations(reachable, 2) if times[a] != times[b]]
         if candidates:
             break
     else:
@@ -80,8 +84,8 @@ def generate_scene(seed, tier, case):
     return scene
 
 
-def generate_pair(seed, tier, case, output):
-    scene = generate_scene(seed, tier, case)
+def generate_pair(seed, tier, case, output, *, omitted=(), split="development"):
+    scene = generate_scene(seed, tier, case, omitted=omitted)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
     with TemporaryDirectory(dir=output.parent) as work:
@@ -94,9 +98,13 @@ def generate_pair(seed, tier, case, output):
             (bundle / row["file"]).rename(public / "map.png")
             (public / "prompt.txt").write_bytes(PROMPT.encode())
             reference = private_reference(row, PROMPT.encode())
+            if split != "development":
+                reference["purpose"] = f"{split} evaluation"
             (public.parent / "reference.json").write_bytes((json.dumps(reference, indent=2)+"\n").encode())
         metadata = {"generator_version": 1, "seed": seed, "tier": tier, "case": case,
-                    "split": "development", "scene": scene}
+                    "split": split, "scene": scene}
+        if omitted:
+            metadata["omitted_aisles"] = list(omitted)
         (bundle / "scene.json").write_bytes((json.dumps(metadata, indent=2)+"\n").encode())
         if output.exists():
             for source in bundle.rglob("*"):

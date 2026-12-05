@@ -11,15 +11,17 @@ from groq_trial import SETTINGS, local_key, run_prepared
 from trial_l7 import DEFAULT_TRIAL, prepare, replay
 
 
-def first_reply(trial):
+def first_reply(trial, condition="image"):
     ref = json.loads((trial / "reference.json").read_text(encoding="utf-8"))
     # Select by start time, never by correctness. Retain HTTP errors in the attempt log.
+    runs = trial / ("groq-runs" if condition == "image" else "groq-no-image-runs")
     attempts = [(path, json.loads(path.read_text(encoding="utf-8")))
-                for path in (trial / "groq-runs").glob("*/result.json")]
+                for path in runs.glob("*/result.json")]
     for path, record in sorted(attempts, key=lambda item: (item[1]["started_utc"], item[0].name)):
         if record["status"] != "received":
             continue
-        if record["settings"] != SETTINGS or record["prompt_sha256"] != ref["prompt_sha256"]:
+        if (record.get("condition", "image") != condition or record["settings"] != SETTINGS
+                or record["prompt_sha256"] != ref["prompt_sha256"]):
             raise ValueError(f"Trial settings or prompt mismatch in {path}")
         if record["image_sha256"] != ref["image_sha256"]:
             raise ValueError(f"Trial image mismatch in {path}")

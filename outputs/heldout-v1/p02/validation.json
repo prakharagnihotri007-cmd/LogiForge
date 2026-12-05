@@ -1,0 +1,46 @@
+{
+  "lot": "L265",
+  "twin_check": "identical outside closure windows",
+  "maps": [
+    {
+      "file": "map-a.png",
+      "closed_aisle": "B2-B3",
+      "verdict": "NO",
+      "total_min": 25,
+      "route": [
+        "B3",
+        "T3",
+        "T2",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "sha256": "8a0f0b26a547801dfaabe46d2c763b9daa4c1efa7796e0a500498f02a278d275",
+      "centroid_px": [
+        647.0,
+        377.0
+      ],
+      "centroid_error_px": 0.5,
+      "nearest_open_aisle_px": 103.0
+    },
+    {
+      "file": "map-b.png",
+      "closed_aisle": "B2-T2",
+      "verdict": "YES",
+      "total_min": 16,
+      "route": [
+        "B3",
+        "B2",
+        "B1",
+        "B0"
+      ],
+      "sha256": "b4ea7069924cdd36a2a61bd5668128e13a7abefdff3e8d27ba963b5bfeab945d",
+      "centroid_px": [
+        544.0,
+        273.0
+      ],
+      "centroid_error_px": 0.5,
+      "nearest_open_aisle_px": 103.0
+    }
+  ]
+}

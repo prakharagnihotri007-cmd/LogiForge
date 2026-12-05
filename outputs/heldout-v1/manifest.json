@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "items": [
+    {
+      "id": "p01/map-a",
+      "pair": "p01",
+      "case": "flip",
+      "sha256": "63ce5e1fdeab3ff9989b1d444a58dd35ab88652455a8ca7996cb5b25a1fcd8eb",
+      "verdict": "YES",
+      "total_min": 16
+    },
+    {
+      "id": "p01/map-b",
+      "pair": "p01",
+      "case": "flip",
+      "sha256": "3b790afeff1531205e59a7533fe1d5a48f2c353d13501c79bfb062b338b22899",
+      "verdict": "NO",
+      "total_min": 27
+    },
+    {
+      "id": "p02/map-a",
+      "pair": "p02",
+      "case": "flip",
+      "sha256": "8a0f0b26a547801dfaabe46d2c763b9daa4c1efa7796e0a500498f02a278d275",
+      "verdict": "NO",
+      "total_min": 25
+    },
+    {
+      "id": "p02/map-b",
+      "pair": "p02",
+      "case": "flip",
+      "sha256": "b4ea7069924cdd36a2a61bd5668128e13a7abefdff3e8d27ba963b5bfeab945d",
+      "verdict": "YES",
+      "total_min": 16
+    },
+    {
+      "id": "p03/map-a",
+      "pair": "p03",
+      "case": "same-verdict",
+      "sha256": "6360523764c614810d080d34503b73616bb11f8da4c372c52d1cd9dcc1e33636",
+      "verdict": "YES",
+      "total_min": 32
+    },
+    {
+      "id": "p03/map-b",
+      "pair": "p03",
+      "case": "same-verdict",
+      "sha256": "ed5167d6d942ab7b86b6de9d63b12390d74ed5d94eaa7104582208eeaa7c20cc",
+      "verdict": "YES",
+      "total_min": 23
+    },
+    {
+      "id": "p04/map-a",
+      "pair": "p04",
+      "case": "harmless",
+      "sha256": "ece3949a5b60e98b5ec6bebe1ede66b8820a065907b4dd631f87a812635d070d",
+      "verdict": "NO",
+      "total_min": 17
+    },
+    {
+      "id": "p04/map-b",
+      "pair": "p04",
+      "case": "harmless",
+      "sha256": "a1100c3128b2de4f6f828e301735f6151d0ec312bb6d31bf6225da009489ad69",
+      "verdict": "NO",
+      "total_min": 17
+    }
+  ],
+  "schedule": [
+    [
+      "p01/map-b",
+      "no-image"
+    ],
+    [
+      "p03/map-b",
+      "no-image"
+    ],
+    [
+      "p02/map-b",
+      "image"
+    ],
+    [
+      "p02/map-a",
+      "no-image"
+    ],
+    [
+      "p03/map-a",
+      "no-image"
+    ],
+    [
+      "p01/map-a",
+      "no-image"
+    ],
+    [
+      "p04/map-a",
+      "no-image"
+    ],
+    [
+      "p01/map-b",
+      "image"
+    ],
+    [
+      "p04/map-b",
+      "no-image"
+    ],
+    [
+      "p03/map-a",
+      "image"
+    ],
+    [
+      "p01/map-a",
+      "image"
+    ],
+    [
+      "p04/map-b",
+      "image"
+    ],
+    [
+      "p02/map-a",
+      "image"
+    ],
+    [
+      "p02/map-b",
+      "no-image"
+    ],
+    [
+      "p04/map-a",
+      "image"
+    ],
+    [
+      "p03/map-b",
+      "image"
+    ]
+  ]
+}

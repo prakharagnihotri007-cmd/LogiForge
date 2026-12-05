@@ -1,0 +1,16 @@
+{
+  "purpose": "held-out evaluation",
+  "image_sha256": "3b790afeff1531205e59a7533fe1d5a48f2c353d13501c79bfb062b338b22899",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "reference": {
+    "verdict": "NO",
+    "total_min": 27
+  },
+  "route": [
+    "B2",
+    "T2",
+    "T1",
+    "T0",
+    "B0"
+  ]
+}

@@ -39,24 +39,25 @@ def run(trial, key, send=call_groq, *, image_name="map-b.png", allowance_min=Non
     return run_prepared(trial, key, send)
 
 
-def run_prepared(trial, key, send=call_groq):
+def run_prepared(trial, key, send=call_groq, *, condition="image"):
+    if condition not in ("image", "no-image"):
+        raise ValueError("Unknown evaluation condition.")
     ref = json.loads((trial / "reference.json").read_text(encoding="utf-8"))
     image = (trial / "public" / "map.png").read_bytes()
     prompt = (trial / "public" / "prompt.txt").read_bytes()
     if digest(image) != ref["image_sha256"] or digest(prompt) != ref["prompt_sha256"]:
         raise ValueError("Prepared inputs changed.")
     settings = SETTINGS
-    content = [
-        {"type": "text", "text": prompt.decode("utf-8")},
-        {"type": "image_url", "image_url": {
-            "url": "data:image/png;base64," + base64.b64encode(image).decode("ascii")}},
-    ]
+    content = [{"type": "text", "text": prompt.decode("utf-8")}]
+    if condition == "image":
+        content.append({"type": "image_url", "image_url": {
+            "url": "data:image/png;base64," + base64.b64encode(image).decode("ascii")}})
     payload = {**settings, "messages": [{"role": "user", "content": content}]}
     started = datetime.now(timezone.utc)
-    runs = trial / "groq-runs"
+    runs = trial / ("groq-runs" if condition == "image" else "groq-no-image-runs")
     runs.mkdir(exist_ok=True)
     folder = Path(mkdtemp(prefix=started.strftime("%Y%m%dT%H%M%SZ-"), dir=runs))
-    report = {"purpose": "Groq prototype development trial", "started_utc": started.isoformat(),
+    report = {"purpose": ref["purpose"], "condition": condition, "started_utc": started.isoformat(),
               "settings": settings, "image_sha256": digest(image), "prompt_sha256": digest(prompt)}
     try:
         raw = send(payload, key)

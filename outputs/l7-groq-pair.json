@@ -1,0 +1,60 @@
+{
+  "status": "complete",
+  "purpose": "L7 development pair",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "map_a": {
+    "run": "20261204T230502Z-76v90kgs",
+    "returned_model": "qwen/qwen3.8-27b",
+    "reference": {
+      "verdict": "YES",
+      "total_min": 15
+    },
+    "prediction": {
+      "verdict": "YES",
+      "total_min": 19
+    },
+    "reply_status": "valid",
+    "verdict_correct": true,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "map_b": {
+    "run": "20261204T230013Z-o7av3qmx",
+    "returned_model": "qwen/qwen3.8-27b",
+    "reference": {
+      "verdict": "NO",
+      "total_min": 23
+    },
+    "prediction": {
+      "verdict": "NO",
+      "total_min": 22
+    },
+    "reply_status": "valid",
+    "verdict_correct": true,
+    "exact_correct": false,
+    "false_assurance": false
+  },
+  "exact_pairs": {
+    "correct": 0,
+    "total": 1
+  },
+  "exact_images": {
+    "correct": 0,
+    "total": 2
+  },
+  "verdicts": {
+    "correct": 2,
+    "total": 2
+  },
+  "false_assurances": {
+    "count": 0,
+    "true_no": 1
+  }
+}

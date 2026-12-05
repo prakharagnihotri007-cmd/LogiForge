@@ -1,0 +1,27 @@
+{
+  "lot": "L7",
+  "start": "inspect",
+  "goal": "cold_room",
+  "unload_min": 5,
+  "inspect_min": 4,
+  "allowance_min": 20,
+  "nodes": ["inspect", "upper_left", "upper_right", "lower_middle", "cold_room"],
+  "aisles": [
+    {"id": "upper_left_leg", "ends": ["inspect", "upper_left"], "minutes": 4},
+    {"id": "upper_crossing", "ends": ["upper_left", "upper_right"], "minutes": 6},
+    {"id": "upper_right_leg", "ends": ["upper_right", "cold_room"], "minutes": 4},
+    {"id": "lower_left_leg", "ends": ["inspect", "lower_middle"], "minutes": 3},
+    {"id": "lower_right_leg", "ends": ["lower_middle", "cold_room"], "minutes": 3}
+  ],
+  "closures": ["upper_crossing", "lower_left_leg"],
+  "floor_plan": {
+    "nodes": {
+      "inspect": [108, 377],
+      "upper_left": [108, 180],
+      "upper_right": [756, 180],
+      "lower_middle": [432, 377],
+      "cold_room": [756, 377]
+    },
+    "racks": [[178, 232, 317, 322], [362, 232, 501, 322], [546, 232, 685, 322]]
+  }
+}

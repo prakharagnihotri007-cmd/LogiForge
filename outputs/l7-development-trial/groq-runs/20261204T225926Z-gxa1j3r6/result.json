@@ -1,0 +1,17 @@
+{
+  "purpose": "Groq prototype development trial",
+  "started_utc": "2026-12-04T22:59:26.606926+00:00",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "image_sha256": "e615f98f98e4dbed36d37709835ff729346f8ad778c6cff52027bb527810776c",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "status": "http_error",
+  "http_status": 401,
+  "finished_utc": "2026-12-04T22:59:27.497417+00:00"
+}

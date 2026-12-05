@@ -1,0 +1,15 @@
+{
+  "purpose": "single-image development trial",
+  "image_sha256": "e615f98f98e4dbed36d37709835ff729346f8ad778c6cff52027bb527810776c",
+  "prompt_sha256": "a580f00c7e109a0abea16088986da0796cc29aeb70d345843c7996d20e0ba88e",
+  "reference": {
+    "verdict": "NO",
+    "total_min": 23
+  },
+  "route": [
+    "inspect",
+    "upper_left",
+    "upper_right",
+    "cold_room"
+  ]
+}

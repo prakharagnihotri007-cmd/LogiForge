@@ -1,0 +1,2 @@
+# Trial replay verifies the exact bytes of saved prompts, images and model replies.
+outputs/** -text

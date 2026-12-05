@@ -1,0 +1,27 @@
+[
+  {
+    "mutation": "erased X",
+    "expected_rejection": "Missing closure",
+    "observed_rejection": "Missing closure X."
+  },
+  {
+    "mutation": "X moved to open aisle",
+    "expected_rejection": "centroid misses",
+    "observed_rejection": "Closure centroid misses the expected aisle by 255.1 pixels."
+  },
+  {
+    "mutation": "duplicate X",
+    "expected_rejection": "Multiple",
+    "observed_rejection": "Multiple or oversized closure marks."
+  },
+  {
+    "mutation": "aisle label shifted onto lane",
+    "expected_rejection": "Label collision",
+    "observed_rejection": "Label collision: upper_crossing"
+  },
+  {
+    "mutation": "change outside closure windows",
+    "expected_rejection": "outside the closure windows",
+    "observed_rejection": "Twins differ outside the closure windows."
+  }
+]

@@ -1,7 +1,7 @@
 {
   "maps": 200,
   "reference_replies_accepted": 200,
-  "seconds": 13.8,
+  "seconds": 17.8,
   "mutants": {
     "closure mark erased": {
       "group": "image",

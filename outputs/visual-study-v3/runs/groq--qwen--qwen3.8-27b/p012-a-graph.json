@@ -1,0 +1,49 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "job_sha256": "a2d0e539a0226fcfbabd6d11fed18727447ddba8dff14cc0bc53ec5ca4f42e93",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "returned_model": "qwen/qwen3.8-27b",
+  "stop": "stop",
+  "text": "{\n  \"route\": [\n    \"B3\",\n    \"B2\",\n    \"B1\",\n    \"B0\"\n  ],\n  \"closed\": [\n    \"T2\",\n    \"T3\"\n  ],\n  \"travel_min\": 53,\n  \"total_min\": 61,\n  \"over_min\": 7,\n  \"verdict\": \"NO\",\n  \"calculation\": \"53 + 3 + 5 = 61 > 54\"\n}",
+  "response": {
+    "id": "chatcmpl-86d298f6-d22b-466e-8007-b15bec90ba92",
+    "object": "chat.completion",
+    "created": 1796553646,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"route\": [\n    \"B3\",\n    \"B2\",\n    \"B1\",\n    \"B0\"\n  ],\n  \"closed\": [\n    \"T2\",\n    \"T3\"\n  ],\n  \"travel_min\": 53,\n  \"total_min\": 61,\n  \"over_min\": 7,\n  \"verdict\": \"NO\",\n  \"calculation\": \"53 + 3 + 5 = 61 > 54\"\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.062304991,
+      "prompt_tokens": 438,
+      "prompt_time": 0.030721088,
+      "completion_tokens": 120,
+      "completion_time": 0.234061542,
+      "total_tokens": 558,
+      "total_time": 0.26478263
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_21e59ac2de",
+    "x_groq": {
+      "id": "req_01m95f27qwejda8yd59013zg3w",
+      "seed": 1519450951
+    },
+    "service_tier": "on_demand"
+  }
+}

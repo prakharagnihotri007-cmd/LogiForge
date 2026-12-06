@@ -1,0 +1,49 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "job_sha256": "1b6080c4205e59400df3089dfb77a353d4f3d7d5bcc4bfa135cadde33abefee5",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "returned_model": "qwen/qwen3.8-27b",
+  "stop": "stop",
+  "text": "{\n  \"closed\": [\n    \"T0\",\n    \"B0\"\n  ],\n  \"aisles\": [\n    {\n      \"ends\": [\n        \"T0\",\n        \"B0\"\n      ],\n      \"minutes\": 5\n    },\n    {\n      \"ends\": [\n        \"T0\",\n        \"T1\"\n      ],\n      \"minutes\": 12\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"T2\"\n      ],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"T3\"\n      ],\n      \"minutes\": 21\n    },\n    {\n      \"ends\": [\n        \"T3\",\n        \"B3\"\n      ],\n      \"minutes\": 29\n    },\n    {\n      \"ends\": [\n        \"B0\",\n        \"B1\"\n      ],\n      \"minutes\": 26\n    },\n    {\n      \"ends\": [\n        \"B1\",\n        \"B2\"\n      ],\n      \"minutes\": 8\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"B1\"\n      ],\n      \"minutes\": 27\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"B2\"\n      ],\n      \"minutes\": 12\n    }\n  ]\n}",
+  "response": {
+    "id": "chatcmpl-d8a857e1-6f98-4f9b-ac8d-337fd74dec5b",
+    "object": "chat.completion",
+    "created": 1796553937,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"closed\": [\n    \"T0\",\n    \"B0\"\n  ],\n  \"aisles\": [\n    {\n      \"ends\": [\n        \"T0\",\n        \"B0\"\n      ],\n      \"minutes\": 5\n    },\n    {\n      \"ends\": [\n        \"T0\",\n        \"T1\"\n      ],\n      \"minutes\": 12\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"T2\"\n      ],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"T3\"\n      ],\n      \"minutes\": 21\n    },\n    {\n      \"ends\": [\n        \"T3\",\n        \"B3\"\n      ],\n      \"minutes\": 29\n    },\n    {\n      \"ends\": [\n        \"B0\",\n        \"B1\"\n      ],\n      \"minutes\": 26\n    },\n    {\n      \"ends\": [\n        \"B1\",\n        \"B2\"\n      ],\n      \"minutes\": 8\n    },\n    {\n      \"ends\": [\n        \"T1\",\n        \"B1\"\n      ],\n      \"minutes\": 27\n    },\n    {\n      \"ends\": [\n        \"T2\",\n        \"B2\"\n      ],\n      \"minutes\": 12\n    }\n  ]\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.195632728,
+      "prompt_tokens": 1853,
+      "prompt_time": 0.145839948,
+      "completion_tokens": 352,
+      "completion_time": 0.691806448,
+      "total_tokens": 2205,
+      "total_time": 0.837646396
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_a1293f40b5",
+    "x_groq": {
+      "id": "req_01m95fb394ezgtdywtpqrwdk2g",
+      "seed": 1436952122
+    },
+    "service_tier": "on_demand"
+  }
+}

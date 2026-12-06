@@ -1,12 +1,12 @@
 {
   "metrics": {
     "direct": {
-      "received": 9,
+      "received": 14,
       "scheduled": 200,
       "correct": 0,
       "correct_wilson_95": [
         0,
-        0.299
+        0.215
       ],
       "complete_pairs": 2,
       "exact_pairs": 0,
@@ -17,11 +17,11 @@
       "tiers": {
         "5": [
           0,
-          2
+          5
         ],
         "6": [
           0,
-          1
+          3
         ],
         "8": [
           0,
@@ -29,25 +29,25 @@
         ]
       },
       "observations": {
-        "cause unobserved": 9
+        "cause unobserved": 14
       },
-      "verdicts_correct": 2,
-      "false_yes": 5,
-      "late_received": 5
+      "verdicts_correct": 4,
+      "false_yes": 8,
+      "late_received": 8
     },
     "route": {
-      "received": 16,
+      "received": 17,
       "scheduled": 30,
       "correct": 5,
       "correct_wilson_95": [
-        0.142,
-        0.556
+        0.133,
+        0.531
       ],
-      "complete_pairs": 3,
+      "complete_pairs": 4,
       "exact_pairs": 0,
       "exact_pair_wilson_95": [
         0,
-        0.561
+        0.49
       ],
       "tiers": {
         "5": [
@@ -60,11 +60,11 @@
         ],
         "8": [
           0,
-          6
+          7
         ]
       },
       "observations": {
-        "longer legal route": 2,
+        "longer legal route": 3,
         "correct": 5,
         "reported arithmetic mismatch": 6,
         "route uses closed aisle": 3
@@ -72,126 +72,126 @@
       "route_and_time": 5
     },
     "reading": {
-      "received": 7,
+      "received": 13,
       "scheduled": 30,
-      "correct": 7,
+      "correct": 13,
       "correct_wilson_95": [
-        0.646,
+        0.772,
         1
-      ],
-      "complete_pairs": 2,
-      "exact_pairs": 2,
-      "exact_pair_wilson_95": [
-        0.342,
-        1
-      ],
-      "tiers": {
-        "5": [
-          3,
-          3
-        ],
-        "6": [
-          3,
-          3
-        ],
-        "8": [
-          1,
-          1
-        ]
-      },
-      "observations": {
-        "correct": 7
-      }
-    },
-    "graph": {
-      "received": 12,
-      "scheduled": 30,
-      "correct": 7,
-      "correct_wilson_95": [
-        0.32,
-        0.807
       ],
       "complete_pairs": 4,
-      "exact_pairs": 2,
+      "exact_pairs": 4,
       "exact_pair_wilson_95": [
-        0.15,
-        0.85
+        0.51,
+        1.0
       ],
       "tiers": {
         "5": [
-          6,
-          6
+          5,
+          5
         ],
         "6": [
-          0,
-          1
+          3,
+          3
         ],
         "8": [
-          1,
+          5,
           5
         ]
       },
       "observations": {
-        "longer legal route": 4,
-        "correct": 7,
-        "reported arithmetic mismatch": 1
-      },
-      "route_and_time": 7
+        "correct": 13
+      }
     },
-    "guess": {
-      "received": 16,
+    "graph": {
+      "received": 20,
       "scheduled": 30,
-      "correct": 8,
+      "correct": 12,
       "correct_wilson_95": [
-        0.28,
-        0.72
+        0.387,
+        0.781
       ],
-      "complete_pairs": 5,
-      "exact_pairs": 1,
+      "complete_pairs": 7,
+      "exact_pairs": 4,
       "exact_pair_wilson_95": [
-        0.036,
-        0.624
+        0.25,
+        0.842
       ],
       "tiers": {
         "5": [
-          2,
-          3
+          8,
+          8
+        ],
+        "6": [
+          1,
+          4
+        ],
+        "8": [
+          3,
+          8
+        ]
+      },
+      "observations": {
+        "longer legal route": 4,
+        "correct": 12,
+        "reported arithmetic mismatch": 4
+      },
+      "route_and_time": 12
+    },
+    "guess": {
+      "received": 22,
+      "scheduled": 30,
+      "correct": 11,
+      "correct_wilson_95": [
+        0.307,
+        0.693
+      ],
+      "complete_pairs": 7,
+      "exact_pairs": 1,
+      "exact_pair_wilson_95": [
+        0.026,
+        0.513
+      ],
+      "tiers": {
+        "5": [
+          3,
+          7
         ],
         "6": [
           4,
           8
         ],
         "8": [
-          2,
-          5
+          4,
+          7
         ]
       },
       "observations": {
-        "forced verdict": 16
+        "forced verdict": 22
       }
     },
     "missing-limit": {
-      "received": 11,
+      "received": 13,
       "scheduled": 30,
-      "correct": 11,
+      "correct": 13,
       "correct_wilson_95": [
-        0.741,
+        0.772,
         1
       ],
-      "complete_pairs": 2,
-      "exact_pairs": 2,
+      "complete_pairs": 3,
+      "exact_pairs": 3,
       "exact_pair_wilson_95": [
-        0.342,
+        0.439,
         1
       ],
       "tiers": {
         "5": [
-          2,
-          2
-        ],
-        "6": [
           3,
           3
+        ],
+        "6": [
+          4,
+          4
         ],
         "8": [
           6,
@@ -199,45 +199,46 @@
         ]
       },
       "observations": {
-        "missing deadline": 11
+        "missing deadline": 13
       }
     },
     "scan": {
-      "received": 8,
+      "received": 18,
       "scheduled": 30,
-      "correct": 0,
+      "correct": 1,
       "correct_wilson_95": [
-        0,
-        0.324
+        0.01,
+        0.258
       ],
-      "complete_pairs": 2,
+      "complete_pairs": 5,
       "exact_pairs": 0,
       "exact_pair_wilson_95": [
         0,
-        0.658
+        0.434
       ],
       "tiers": {
         "5": [
           0,
-          1
+          4
         ],
         "6": [
           0,
-          5
+          7
         ],
         "8": [
-          0,
-          2
+          1,
+          7
         ]
       },
       "observations": {
-        "cause unobserved": 8
+        "cause unobserved": 17,
+        "correct": 1
       },
-      "verdicts_correct": 5,
-      "false_yes": 3,
-      "late_received": 3,
+      "verdicts_correct": 9,
+      "false_yes": 7,
+      "late_received": 8,
       "paired_with_direct": {
-        "items": 2,
+        "items": 9,
         "direct_correct": 0,
         "scan_correct": 0
       }
@@ -875,6 +876,326 @@
       "correct": false,
       "observation": "longer legal route",
       "route_and_time": false
+    },
+    {
+      "id": "p003/a",
+      "mode": "scan",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p014/b",
+      "mode": "scan",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p011/a",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p015/b",
+      "mode": "graph",
+      "tier": 8,
+      "correct": false,
+      "observation": "reported arithmetic mismatch",
+      "route_and_time": false
+    },
+    {
+      "id": "p012/a",
+      "mode": "guess",
+      "tier": 8,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p007/b",
+      "mode": "scan",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p004/b",
+      "mode": "reading",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p015/a",
+      "mode": "scan",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p009/a",
+      "mode": "scan",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p010/a",
+      "mode": "graph",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct",
+      "route_and_time": true
+    },
+    {
+      "id": "p010/b",
+      "mode": "guess",
+      "tier": 5,
+      "correct": false,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p004/b",
+      "mode": "guess",
+      "tier": 5,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p004/b",
+      "mode": "scan",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p001/b",
+      "mode": "scan",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": true
+    },
+    {
+      "id": "p002/a",
+      "mode": "graph",
+      "tier": 6,
+      "correct": false,
+      "observation": "reported arithmetic mismatch",
+      "route_and_time": false
+    },
+    {
+      "id": "p015/b",
+      "mode": "guess",
+      "tier": 8,
+      "correct": true,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p006/a",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p013/a",
+      "mode": "guess",
+      "tier": 5,
+      "correct": false,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p012/a",
+      "mode": "graph",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct",
+      "route_and_time": true
+    },
+    {
+      "id": "p007/b",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p008/a",
+      "mode": "scan",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p001/b",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p004/a",
+      "mode": "direct",
+      "tier": 5,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
+    },
+    {
+      "id": "p007/a",
+      "mode": "graph",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct",
+      "route_and_time": true
+    },
+    {
+      "id": "p001/a",
+      "mode": "missing-limit",
+      "tier": 5,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p014/b",
+      "mode": "direct",
+      "tier": 6,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p008/b",
+      "mode": "missing-limit",
+      "tier": 6,
+      "correct": true,
+      "observation": "missing deadline"
+    },
+    {
+      "id": "p007/a",
+      "mode": "guess",
+      "tier": 5,
+      "correct": false,
+      "observation": "forced verdict"
+    },
+    {
+      "id": "p005/b",
+      "mode": "graph",
+      "tier": 6,
+      "correct": true,
+      "observation": "correct",
+      "route_and_time": true
+    },
+    {
+      "id": "p006/b",
+      "mode": "scan",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": true,
+      "false_yes": false,
+      "reference_no": false
+    },
+    {
+      "id": "p012/b",
+      "mode": "route",
+      "tier": 8,
+      "correct": false,
+      "observation": "longer legal route",
+      "route_and_time": false
+    },
+    {
+      "id": "p013/b",
+      "mode": "reading",
+      "tier": 5,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p009/a",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p003/a",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p008/a",
+      "mode": "graph",
+      "tier": 6,
+      "correct": false,
+      "observation": "reported arithmetic mismatch",
+      "route_and_time": false
+    },
+    {
+      "id": "p012/b",
+      "mode": "graph",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct",
+      "route_and_time": true
+    },
+    {
+      "id": "p015/b",
+      "mode": "reading",
+      "tier": 8,
+      "correct": true,
+      "observation": "correct"
+    },
+    {
+      "id": "p012/b",
+      "mode": "scan",
+      "tier": 8,
+      "correct": false,
+      "observation": "cause unobserved",
+      "verdict_correct": false,
+      "false_yes": true,
+      "reference_no": true
     }
   ],
   "baselines": {

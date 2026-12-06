@@ -1,0 +1,49 @@
+{
+  "provider": "groq",
+  "model": "qwen/qwen3.8-27b",
+  "job_sha256": "99ed153289e4e742549730e8a81c055ba092cd27d47199f59077fb52dc5d4a99",
+  "settings": {
+    "model": "qwen/qwen3.8-27b",
+    "temperature": 0,
+    "max_completion_tokens": 1024,
+    "response_format": {
+      "type": "json_object"
+    }
+  },
+  "returned_model": "qwen/qwen3.8-27b",
+  "stop": "stop",
+  "text": "{\n  \"closed\": [\"T0\", \"T2\"],\n  \"aisles\": [\n    {\n      \"ends\": [\"T0\", \"T2\"],\n      \"minutes\": 7\n    },\n    {\n      \"ends\": [\"T0\", \"B0\"],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\"T2\", \"B2\"],\n      \"minutes\": 6\n    },\n    {\n      \"ends\": [\"B0\", \"B1\"],\n      \"minutes\": 9\n    },\n    {\n      \"ends\": [\"B1\", \"B2\"],\n      \"minutes\": 7\n    }\n  ]\n}",
+  "response": {
+    "id": "chatcmpl-8d7e08b8-7e43-46e4-a5c4-fbae9ecc40a8",
+    "object": "chat.completion",
+    "created": 1796553518,
+    "model": "qwen/qwen3.8-27b",
+    "choices": [
+      {
+        "index": 0,
+        "message": {
+          "role": "assistant",
+          "content": "{\n  \"closed\": [\"T0\", \"T2\"],\n  \"aisles\": [\n    {\n      \"ends\": [\"T0\", \"T2\"],\n      \"minutes\": 7\n    },\n    {\n      \"ends\": [\"T0\", \"B0\"],\n      \"minutes\": 4\n    },\n    {\n      \"ends\": [\"T2\", \"B2\"],\n      \"minutes\": 6\n    },\n    {\n      \"ends\": [\"B0\", \"B1\"],\n      \"minutes\": 9\n    },\n    {\n      \"ends\": [\"B1\", \"B2\"],\n      \"minutes\": 7\n    }\n  ]\n}"
+        },
+        "logprobs": null,
+        "finish_reason": "stop"
+      }
+    ],
+    "usage": {
+      "queue_time": 0.192042524,
+      "prompt_tokens": 1853,
+      "prompt_time": 0.177355672,
+      "completion_tokens": 162,
+      "completion_time": 0.309823194,
+      "total_tokens": 2015,
+      "total_time": 0.487178866
+    },
+    "usage_breakdown": null,
+    "system_fingerprint": "fp_3f7cb2e2dd",
+    "x_groq": {
+      "id": "req_01m95eyagrerq808b5fgjz4qve",
+      "seed": 812532520
+    },
+    "service_tier": "on_demand"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "job": [
-    "p003/a",
-    "scan"
+    "p005/a",
+    "reading"
   ],
-  "error": "p003/a scan: RateLimited: HTTP 429 from api.groq.com"
+  "error": "p005/a reading: RateLimited: HTTP 429 from api.groq.com"
 }

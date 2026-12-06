@@ -79,23 +79,23 @@ python visual_study_v3.py replay --provider groq     # rescore saved replies off
 
 Each provider reads its key from the environment or the ignored `.env` file: `GROQ_API_KEY`, `OPENAI_API_KEY`, `ANTHROPIC_API_KEY` or `GEMINI_API_KEY`. Use `--key-name` to choose another variable with the same prefix. Claude runs need the Anthropic SDK (`python -m pip install -r requirements-models.txt`). Replies are saved under `outputs/visual-study-v3/runs/<provider>--<model>/` with the raw response, the extracted text and a digest of the exact request, so `replay` rescoring needs no key. A throttled run stops new requests, saves its partial report and continues from the first missing job when rerun. Claude requests do not use a refusal fallback, so every score belongs to the model named in the run.
 
-#### First Groq results (79 of 380 replies)
+#### First Groq results (117 of 380 replies)
 
-The [Groq run](outputs/visual-study-v3/runs/groq--qwen--qwen3.8-27b/report.json) of `qwen/qwen3.8-27b` has 79 of 380 replies. Collection pauses whenever the account reaches Groq's limit of 200,000 tokens per day (the saved replies average about 1,350 tokens each), and rerunning `run --provider groq` continues from the first missing job. The schedule asks the diagnostic panel first, so the direct arm has 9 of its 200 maps so far. These counts are small and the intervals wide:
+The [Groq run](outputs/visual-study-v3/runs/groq--qwen--qwen3.8-27b/report.json) of `qwen/qwen3.8-27b` has 117 of 380 replies. Collection pauses whenever the account reaches Groq's limit of 200,000 tokens per day (the saved replies average about 1,350 tokens each), and rerunning `run --provider groq` continues from the first missing job. The schedule asks the diagnostic panel first, so the direct arm has 14 of its 200 maps so far. These counts are small and the intervals wide:
 
 | Condition | Correct | Wilson 95% |
 | --- | ---: | ---: |
-| Direct question: verdict and total | 0/9 | 0–30% |
-| Direct question: verdict only | 2/9 | 6–55% |
-| False YES on late trips (direct) | 5/5 | 57–100% |
-| Aisle transcription with the closed aisle | 7/7 | 65–100% |
-| Route and time from the image | 5/16 | 14–56% |
-| Route and time from the graph as text | 7/12 | 32–81% |
-| Forced verdict without the image | 8/16 | 28–72% |
-| Hidden limit reported as missing | 11/11 | 74–100% |
-| Scan-style copy: verdict and total | 0/8 | 0–32% |
+| Direct question: verdict and total | 0/14 | 0–22% |
+| Direct question: verdict only | 4/14 | 12–55% |
+| False YES on late trips (direct) | 8/8 | 68–100% |
+| Aisle transcription with the closed aisle | 13/13 | 77–100% |
+| Route and time from the image | 5/17 | 13–53% |
+| Route and time from the graph as text | 12/20 | 39–78% |
+| Forced verdict without the image | 11/22 | 31–69% |
+| Hidden limit reported as missing | 13/13 | 77–100% |
+| Scan-style copy: verdict and total | 1/18 | 1–26% |
 
-The pattern so far: aisle transcription was exact on 7 of 7 maps, but routing is weaker. Of 16 route answers from the image, 3 used the closed aisle, 6 reported totals that disagree with their own steps and 2 chose a longer legal route. With the graph given as text, 4 of 12 chose a longer route. This agrees with the routing comparison below, where letting code do the routing on the model's readings was exact on 8/8 maps.
+The pattern so far: aisle transcription was exact on 13 of 13 maps, but routing is weaker. Of 17 route answers from the image, 3 used the closed aisle, 6 reported totals that disagree with their own steps and 3 chose a longer legal route. With the graph given as text, 4 of 20 chose a longer route. This agrees with the routing comparison below, where letting code do the routing on the model's readings was exact on 8/8 maps.
 
 ### Balanced visual study (v2, historical)
 

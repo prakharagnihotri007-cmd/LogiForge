@@ -1,4 +1,4 @@
-== PASS Unit and regression tests (18.7 s)
+== PASS Unit and regression tests (44.6 s)
 $ python.exe -m unittest -v
 test_cannot_route_erased_marker_or_partial_transcription (test_assisted.AssistedRouteTests.test_cannot_route_erased_marker_or_partial_transcription) ... ok
 test_first_saved_reply_is_bound_to_its_input (test_assisted.AssistedRouteTests.test_first_saved_reply_is_bound_to_its_input) ... ok
@@ -48,11 +48,11 @@ test_prompts_name_the_verdict_vocabulary (test_visual_study_v3.StudyDesign.test_
 test_schedule_covers_the_panel_and_every_map (test_visual_study_v3.StudyDesign.test_schedule_covers_the_panel_and_every_map) ... ok
 
 ----------------------------------------------------------------------
-Ran 46 tests in 17.989s
+Ran 46 tests in 43.540s
 
 OK
 
-== PASS Rebuild and validate the 200-map v3 study (8.2 s)
+== PASS Rebuild and validate the 200-map v3 study (9.7 s)
 $ python.exe visual_study_v3.py freeze --out <scratch>\visual-study-v3
 Frozen 200 images, 380 jobs per model.
 {"scheduled": 200, "always_yes": 100, "always_no": 100, "majority": 100, "limit_echo_exact": 12, "distinct_layouts": 26}
@@ -61,9 +61,9 @@ Frozen 200 images, 380 jobs per model.
 $ python.exe -c import json, sys; read = lambda p: json.loads(open(p, 'rb').read()); sys.exit(read(r'<scratch>\visual-study-v3\manifest.json') != read('outputs/visual-study-v3/manifest.json'))
 
 
-== PASS Mutation check over all v3 maps (14.2 s)
+== PASS Mutation check over all v3 maps (18.2 s)
 $ python.exe mutation_check.py
-200 maps, reference replies accepted 200/200, 13.8 s
+200 maps, reference replies accepted 200/200, 17.8 s
   image   closure mark erased                       killed 200/200
   image   closure mark on the twin's aisle          killed 200/200
   image   one printed aisle time changed            killed 200/200
@@ -78,7 +78,7 @@ $ python.exe mutation_check.py
   scorer  reply with the total off by one           killed 200/200
   scorer  reply in other verdict words              killed 200/200
 
-== PASS Replay the original pilot (0.8 s)
+== PASS Replay the original pilot (2.1 s)
 $ python.exe evaluate.py replay
 {
   "image": {
@@ -105,7 +105,7 @@ $ python.exe evaluate.py replay
   }
 }
 
-== PASS Replay the routing comparison (0.9 s)
+== PASS Replay the routing comparison (1.2 s)
 $ python.exe compare_routing.py replay
 {
   "direct": {
@@ -132,15 +132,15 @@ $ python.exe compare_routing.py replay
   }
 }
 
-== PASS Replay visual study v2 (0.7 s)
+== PASS Replay visual study v2 (1.0 s)
 $ python.exe visual_study.py replay
 {"direct": [0, 19, 200], "route": [0, 6, 6], "reading": [6, 6, 6], "graph": [0, 6, 6], "guess": [4, 6, 6], "missing-limit": [6, 6, 6]}
 
-== PASS Replay v3 run groq--qwen--qwen3.8-27b (0.9 s)
+== PASS Replay v3 run groq--qwen--qwen3.8-27b (1.2 s)
 $ python.exe visual_study_v3.py replay --provider groq --model qwen/qwen3.8-27b
-{"direct": [0, 9, 200], "route": [5, 16, 30], "reading": [7, 7, 30], "graph": [7, 12, 30], "guess": [8, 16, 30], "missing-limit": [11, 11, 30], "scan": [0, 8, 30]}
+{"direct": [0, 14, 200], "route": [5, 17, 30], "reading": [13, 13, 30], "graph": [12, 20, 30], "guess": [11, 22, 30], "missing-limit": [13, 13, 30], "scan": [1, 18, 30]}
 
-== PASS Failure cases of groq--qwen--qwen3.8-27b (0.4 s)
+== PASS Failure cases of groq--qwen--qwen3.8-27b (0.5 s)
 $ python.exe failure_cases.py outputs\visual-study-v3\runs\groq--qwen--qwen3.8-27b
-41 failure cases written to outputs\visual-study-v3\runs\groq--qwen--qwen3.8-27b\failure-cases.md
+62 failure cases written to outputs\visual-study-v3\runs\groq--qwen--qwen3.8-27b\failure-cases.md
 

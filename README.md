@@ -142,7 +142,7 @@ Omit `--reading-sheet reading.png` to get a live assisted decision with the conf
 
 ### Walkthrough, note and original pilot
 
-Watch the [narrated, captioned walkthrough](submission/walkthrough.mp4) (about two and a half minutes) or read the [two-page technical note](submission/technical-note.pdf). The walkthrough solves one map pair step by step, shows how answers are proven, runs `check_all.py` and the mutation check, shows what the model received and replied on that map, and summarises the first version 3 results. The note and the [project concept](submission/project-concept.pdf) are printed from the HTML files beside them.
+Watch the [captioned walkthrough](submission/walkthrough.mp4) (about two and a half minutes) or read the [two-page technical note](submission/technical-note.pdf). The walkthrough solves one map pair step by step, shows how answers are proven, runs `check_all.py` and the mutation check, shows what the model received and replied on that map, and summarises the first version 3 results. The note and the [project concept](submission/project-concept.pdf) are printed from the HTML files beside them.
 
 From the repository root, build once, then run every offline check (the default command) or only the tests:
 
